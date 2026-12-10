@@ -49,22 +49,25 @@
 
     html, body {
       min-height: 100%;
+      max-width: 100vw;
       overflow-x: hidden;
       overflow-y: auto;
       margin: 0;
       padding: 0;
-      background-color: #060911;
+      background-color: #f4f7fb;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     #super-tracker-root {
-      /* ULTRA-PREMIUM CONTEMPORARY THEME TOKENS */
-      --st-bg: #f8fafc;
-      --st-card: rgba(255, 255, 255, 0.85);
+      /* FRESH CONTEMPORARY LIGHT & DARK HARMONY TOKENS */
+      --st-bg: #f4f7fb;
+      --st-card: rgba(255, 255, 255, 0.92);
       --st-card-solid: #ffffff;
       --st-card-subtle: #f1f5f9;
-      --st-border: #e2e8f0;
+      --st-border: rgba(203, 213, 225, 0.72);
       --st-border-focus: #0284c7;
-      --st-text-head: #090e17;
+      --st-text-head: #0f172a;
       --st-text-body: #334155;
       --st-text-muted: #64748b;
       --st-primary: #0284c7;
@@ -73,48 +76,61 @@
       --st-checkbox-bg: #ffffff;
       --st-checkbox-border: #cbd5e1;
       --st-sticky-col: #ffffff;
-      font-family: 'Inter', -apple-system, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--st-text-body);
       background-color: var(--st-bg);
-      line-height: 1.5;
+      background-image:
+        radial-gradient(at 10% 0%, rgba(14, 165, 233, 0.08) 0px, transparent 52%),
+        radial-gradient(at 92% 14%, rgba(99, 102, 241, 0.07) 0px, transparent 48%),
+        radial-gradient(at 50% 95%, rgba(16, 185, 129, 0.05) 0px, transparent 55%);
+      line-height: 1.52;
       min-height: 100vh;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
       display: flex;
       flex-direction: column;
       position: relative;
+      font-variant-numeric: tabular-nums;
     }
 
     #super-tracker-root.dark {
-      --st-bg: #070a12;
-      --st-card: rgba(14, 19, 34, 0.82);
-      --st-card-solid: #0d1322;
-      --st-card-subtle: #131b2e;
-      --st-border: #1e293b;
+      --st-bg: #060913;
+      --st-card: rgba(15, 23, 42, 0.86);
+      --st-card-solid: #0f172a;
+      --st-card-subtle: rgba(30, 41, 59, 0.68);
+      --st-border: rgba(51, 65, 85, 0.65);
       --st-border-focus: #38bdf8;
       --st-text-head: #f8fafc;
       --st-text-body: #cbd5e1;
-      --st-text-muted: #64748b;
+      --st-text-muted: #94a3b8;
       --st-primary: #38bdf8;
       --st-primary-glow: rgba(56, 189, 248, 0.28);
       --st-accent: #10b981;
-      --st-checkbox-bg: #111827;
-      --st-checkbox-border: #223049;
-      --st-sticky-col: #0d1322;
+      --st-checkbox-bg: #0f172a;
+      --st-checkbox-border: #334155;
+      --st-sticky-col: #0f172a;
+      background-image:
+        radial-gradient(at 12% 0%, rgba(56, 189, 248, 0.13) 0px, transparent 52%),
+        radial-gradient(at 90% 18%, rgba(99, 102, 241, 0.11) 0px, transparent 48%),
+        radial-gradient(at 45% 95%, rgba(16, 185, 129, 0.07) 0px, transparent 55%);
     }
 
     .app-scroll-body {
       flex: 1 1 auto;
-      padding-bottom: calc(env(safe-area-inset-bottom, 16px) + 24px);
+      padding-bottom: calc(env(safe-area-inset-bottom, 20px) + 32px);
     }
 
     #super-tracker-root .st-glass {
       background-color: var(--st-card);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      backdrop-filter: blur(24px) saturate(175%);
+      -webkit-backdrop-filter: blur(24px) saturate(175%);
       border: 1px solid var(--st-border);
-      box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.04), 0 2px 6px -1px rgba(0, 0, 0, 0.02);
+      box-shadow: 0 10px 28px -6px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
     }
     #super-tracker-root.dark .st-glass {
-      box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+      box-shadow: 0 18px 40px -8px rgba(0, 0, 0, 0.72), inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
     }
 
     #super-tracker-root .st-subtle {
@@ -122,37 +138,61 @@
       border: 1px solid var(--st-border);
     }
 
+    /* THUMB-FRIENDLY 46px TACTILE CHECKBOX */
     #super-tracker-root .st-checkbox {
       appearance: none;
       -webkit-appearance: none;
-      width: 44px;
-      height: 44px;
-      min-width: 44px;
-      min-height: 44px;
+      width: 46px;
+      height: 46px;
+      min-width: 46px;
+      min-height: 46px;
       background: var(--st-checkbox-bg);
       border: 2px solid var(--st-checkbox-border);
-      border-radius: 14px;
+      border-radius: 15px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: all 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
       outline: none;
       position: relative;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    #super-tracker-root .st-checkbox:hover {
+      border-color: #38bdf8;
+    }
+    #super-tracker-root .st-checkbox:active {
+      transform: scale(0.92);
     }
     #super-tracker-root .st-checkbox:checked {
-      background: linear-gradient(135deg, #0284c7 0%, #2563eb 50%, #4f46e5 100%);
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 55%, #4f46e5 100%);
       border-color: #38bdf8;
-      box-shadow: 0 4px 18px rgba(14, 165, 233, 0.5);
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.45);
       animation: stCheckPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
     #super-tracker-root .st-checkbox:checked::after {
       content: '✓';
       color: #ffffff;
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 800;
       line-height: 1;
-      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.28));
+    }
+
+    /* PREVENT MOBILE AUTO-ZOOM ON INPUTS & ENSURE SMOOTH SCROLLING */
+    #super-tracker-root input,
+    #super-tracker-root select,
+    #super-tracker-root textarea {
+      font-size: max(13px, 0.8125rem);
+    }
+    @media (max-width: 480px) {
+      #super-tracker-root input[type="text"],
+      #super-tracker-root input[type="number"],
+      #super-tracker-root input[type="date"],
+      #super-tracker-root select,
+      #super-tracker-root textarea {
+        font-size: 16px;
+      }
     }
 
     @keyframes stCheckPop {
@@ -240,50 +280,50 @@
     }
   </style>
 </head>
-<body class="m-0 p-0 bg-slate-950 font-sans selection:bg-sky-500/20 selection:text-sky-400">
+<body class="m-0 p-0 bg-slate-100 dark:bg-slate-950 font-sans selection:bg-sky-500/20 selection:text-sky-500 antialiased overflow-x-hidden">
 
   <!-- ROOT MOBILE CONTAINER -->
   <div id="super-tracker-root" class="w-full min-h-screen transition-colors duration-200">
     
     <!-- TOP APP BAR (HEADER PINNED AT TOP) -->
-    <header class="sticky top-0 z-50 w-full bg-[var(--st-card)] backdrop-blur-2xl border-b border-[var(--st-border)] px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 shadow-md transition-all">
-      <div class="max-w-md mx-auto">
+    <header class="sticky top-0 z-50 w-full bg-[var(--st-card)] backdrop-blur-2xl border-b border-[var(--st-border)] px-3.5 sm:px-5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 shadow-sm transition-all">
+      <div class="max-w-lg mx-auto">
         
         <!-- Primary Row: Profile Badge & Quick Action Hub -->
-        <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center justify-between gap-2.5">
           
           <!-- Student Identity Card -->
           <div class="flex items-center gap-3 min-w-0 flex-1">
             <div onclick="openExamSetupModal()" class="relative cursor-pointer flex-shrink-0 active:scale-90 transition-all duration-200 group" title="Change Profile">
-              <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-500 via-blue-600 to-indigo-600 flex items-center justify-center text-white text-lg font-black shadow-md shadow-sky-500/25 ring-2 ring-white/10 group-hover:shadow-glow-sky">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-sky-500 via-blue-600 to-indigo-600 flex items-center justify-center text-white text-lg font-black shadow-md shadow-sky-500/25 ring-2 ring-sky-400/25 group-hover:shadow-glow-sky">
                 🎯
               </div>
               <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-[var(--st-card)]"></span>
             </div>
 
             <div class="min-w-0 flex-1">
-              <span class="text-[10px] uppercase tracking-wider font-extrabold text-[var(--st-text-muted)] block">Aspirant OS</span>
-              <span class="text-sm font-display font-extrabold tracking-tight text-[var(--st-text-head)] truncate block max-w-[150px]" id="displayHeaderStudentName">
+              <span class="text-[10px] uppercase tracking-widest font-extrabold text-sky-600 dark:text-sky-400 block">Smart Study Pro</span>
+              <span class="text-sm sm:text-base font-display font-extrabold tracking-tight text-[var(--st-text-head)] truncate block max-w-[165px] sm:max-w-[230px]" id="displayHeaderStudentName">
                 Aspirant
               </span>
             </div>
           </div>
 
-          <!-- Quick Action Buttons Hub -->
-          <div class="flex items-center gap-1.5 flex-shrink-0">
+          <!-- Quick Action Buttons Hub (44px+ Thumb Targets) -->
+          <div class="flex items-center gap-2 flex-shrink-0">
             <!-- Add Subject (+) Action -->
-            <button type="button" onclick="openSubjectModal()" class="h-9 px-3 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-extrabold text-sm flex items-center justify-center gap-1 shadow-md shadow-sky-500/30 active:scale-95 transition-all hover:brightness-110" title="Add New Subject">
-              <span>+</span>
-              <span class="text-[11px] font-bold hidden sm:inline">Add</span>
+            <button type="button" onclick="openSubjectModal()" class="h-11 px-3.5 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 text-white font-extrabold text-sm flex items-center justify-center gap-1.5 shadow-md shadow-sky-500/30 active:scale-95 transition-all hover:brightness-110" title="Add New Subject">
+              <span class="text-base leading-none">+</span>
+              <span class="text-xs font-bold">Subject</span>
             </button>
 
             <!-- Manage Settings -->
-            <button type="button" onclick="openManageDrawer()" class="w-9 h-9 rounded-2xl st-subtle text-sm flex items-center justify-center text-[var(--st-text-head)] active:scale-90 transition-all hover:border-sky-500/40" title="Manage Subjects">
+            <button type="button" onclick="openManageDrawer()" class="w-11 h-11 rounded-2xl st-subtle text-base flex items-center justify-center text-[var(--st-text-head)] active:scale-90 transition-all hover:border-sky-500/40 shadow-sm" title="Manage Subjects">
               ⚙️
             </button>
 
             <!-- Theme Toggle -->
-            <button type="button" onclick="toggleAppTheme()" class="w-9 h-9 rounded-2xl st-subtle text-sm flex items-center justify-center text-[var(--st-text-head)] active:scale-90 transition-all hover:border-sky-500/40" title="Toggle Theme">
+            <button type="button" onclick="toggleAppTheme()" class="w-11 h-11 rounded-2xl st-subtle text-base flex items-center justify-center text-[var(--st-text-head)] active:scale-90 transition-all hover:border-sky-500/40 shadow-sm" title="Toggle Theme">
               <span id="mobileThemeIcon">🌙</span>
             </button>
           </div>
@@ -294,49 +334,39 @@
     </header>
 
     <!-- FLOATING NAVIGATION DOCK PLACED OUTSIDE & DIRECTLY BELOW HEADER -->
-    <div class="w-full px-3.5 pt-3 max-w-md mx-auto">
-      <nav class="p-1 rounded-3xl st-glass border border-[var(--st-border)] shadow-md">
-        <div class="flex items-center justify-between overflow-x-auto no-scrollbar gap-1">
-          <button type="button" onclick="switchTab('matrix')" id="navBtn_matrix" class="flex-1 py-2 px-2 rounded-2xl text-white bg-gradient-to-r from-sky-500 to-blue-600 font-extrabold text-[11px] flex flex-col sm:flex-row items-center justify-center gap-1 shadow-md shadow-sky-500/25 transition-all active:scale-95 flex-shrink-0">
+    <div class="w-full px-3.5 sm:px-5 pt-3.5 max-w-lg mx-auto">
+      <nav class="p-1.5 rounded-3xl st-glass border border-[var(--st-border)] shadow-md">
+        <div class="grid grid-cols-5 gap-1">
+          <button type="button" onclick="switchTab('matrix')" id="navBtn_matrix" class="min-h-[44px] py-2 px-1 rounded-2xl text-white bg-gradient-to-r from-sky-500 to-blue-600 font-extrabold text-[11px] flex flex-col sm:flex-row items-center justify-center gap-1 shadow-md shadow-sky-500/25 transition-all active:scale-95">
             <span class="text-sm leading-none">📋</span>
-            <span class="text-[9.5px] font-extrabold tracking-tight">Matrix</span>
+            <span class="text-[10px] font-extrabold tracking-tight truncate max-w-full">Matrix</span>
           </button>
 
-          <button type="button" onclick="switchTab('spacedhub')" id="navBtn_spacedhub" class="flex-1 py-2 px-2 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] text-[11px] font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition-all active:scale-95 flex-shrink-0">
+          <button type="button" onclick="switchTab('spacedhub')" id="navBtn_spacedhub" class="min-h-[44px] py-2 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] text-[11px] font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition-all active:scale-95">
             <span class="text-sm leading-none">🔁</span>
-            <span class="text-[9.5px] font-bold tracking-tight">Revision</span>
+            <span class="text-[10px] font-bold tracking-tight truncate max-w-full">Revision</span>
           </button>
 
-          <button type="button" onclick="switchTab('focus')" id="navBtn_focus" class="flex-1 py-2 px-2 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] text-[11px] font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition-all active:scale-95 flex-shrink-0">
-            <span class="text-sm leading-none">⏱️</span>
-            <span class="text-[9.5px] font-bold tracking-tight">Focus</span>
-          </button>
-
-          <button type="button" onclick="switchTab('mocks')" id="navBtn_mocks" class="flex-1 py-2 px-2 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] text-[11px] font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition-all active:scale-95 flex-shrink-0">
-            <span class="text-sm leading-none">📝</span>
-            <span class="text-[9.5px] font-bold tracking-tight">Mocks</span>
-          </button>
-
-          <button type="button" onclick="switchTab('feynman')" id="navBtn_feynman" class="flex-1 py-2 px-2 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] text-[11px] font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition-all active:scale-95 flex-shrink-0">
+          <button type="button" onclick="switchTab('feynman')" id="navBtn_feynman" class="min-h-[44px] py-2 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] text-[11px] font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition-all active:scale-95">
             <span class="text-sm leading-none">💡</span>
-            <span class="text-[9.5px] font-bold tracking-tight">Recall</span>
+            <span class="text-[10px] font-bold tracking-tight truncate max-w-full">Recall</span>
           </button>
 
-          <button type="button" onclick="switchTab('warroom')" id="navBtn_warroom" class="flex-1 py-2 px-2 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] text-[11px] font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition-all active:scale-95 flex-shrink-0">
-            <span class="text-sm leading-none">⚔️</span>
-            <span class="text-[9.5px] font-bold tracking-tight">War Room</span>
-          </button>
-
-          <button type="button" onclick="switchTab('analytics')" id="navBtn_analytics" class="flex-1 py-2 px-2 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] text-[11px] font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition-all active:scale-95 flex-shrink-0">
+          <button type="button" onclick="switchTab('analytics')" id="navBtn_analytics" class="min-h-[44px] py-2 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] text-[11px] font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition-all active:scale-95">
             <span class="text-sm leading-none">📈</span>
-            <span class="text-[9.5px] font-bold tracking-tight">Charts</span>
+            <span class="text-[10px] font-bold tracking-tight truncate max-w-full">Charts</span>
+          </button>
+
+          <button type="button" onclick="window.ExamSyllabusModule && window.ExamSyllabusModule.activateTab()" id="navBtn_examtracker" class="min-h-[44px] py-2 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] text-[11px] font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition-all active:scale-95">
+            <span class="text-sm leading-none">🎓</span>
+            <span class="text-[10px] font-bold tracking-tight truncate max-w-full">Syllabus</span>
           </button>
         </div>
       </nav>
     </div>
 
   <!-- MAIN SCROLLABLE MOBILE CONTENT CONTAINER -->
-  <main class="app-scroll-body p-3.5 space-y-4 max-w-md mx-auto w-full">
+  <main class="app-scroll-body px-3.5 sm:px-5 pt-4 space-y-4 max-w-lg mx-auto w-full">
 
     <!-- ULTRA-PREMIUM EXECUTIVE TARGET EXAM COMMAND CARD -->
     <div class="relative overflow-hidden rounded-3xl st-glass border border-sky-500/25 p-4 shadow-xl space-y-3.5 bg-gradient-to-br from-white/95 via-sky-50/40 to-indigo-50/30 dark:from-slate-900/90 dark:via-slate-900/95 dark:to-sky-950/20">
@@ -960,479 +990,6 @@
       <table class="hidden"><tbody id="spacedHubTableBody"></tbody></table>
     </section>
 
-    <!-- ================= TAB 3: FOCUS DESK (POMODORO) PRIME EXECUTIVE ================= -->
-    <section id="tabContentFocus" class="hidden space-y-4">
-      <div class="relative overflow-hidden rounded-3xl st-glass border border-sky-500/25 p-4 sm:p-5 text-center space-y-4 shadow-2xl bg-gradient-to-br from-white/95 via-sky-50/30 to-indigo-50/20 dark:from-slate-900/95 dark:via-slate-900/90 dark:to-sky-950/25" id="focusConsoleWrapper">
-        
-        <!-- Ambient Radial Glow Backdrops -->
-        <div class="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-gradient-to-tr from-sky-400/20 to-blue-600/25 blur-2xl pointer-events-none"></div>
-        <div class="absolute -bottom-10 -left-10 w-32 h-32 rounded-full bg-gradient-to-tr from-indigo-500/15 to-emerald-500/15 blur-2xl pointer-events-none"></div>
-
-        <!-- Micro Target Input with Quick Tag Pills -->
-        <div class="p-3 rounded-2xl st-subtle border border-[var(--st-border)] space-y-2 text-left relative bg-black/[0.02] dark:bg-white/[0.02]">
-          <div class="flex items-center gap-2.5">
-            <div class="w-7 h-7 rounded-xl bg-sky-500/15 text-sky-500 flex items-center justify-center text-sm flex-shrink-0">
-              🎯
-            </div>
-            <input type="text" id="inputFocusGoal" placeholder="Goal for this session (e.g., Solve 10 Profit & Loss Qs)..." class="w-full bg-transparent text-xs font-bold text-[var(--st-text-head)] placeholder:text-[var(--st-text-muted)] outline-none">
-          </div>
-          
-          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1.5 border-t border-[var(--st-border)] text-[10px] font-bold">
-            <button type="button" onclick="setQuickFocusTag('📖 Theory Reading')" class="px-2.5 py-1 rounded-xl st-glass text-[var(--st-text-muted)] hover:text-sky-500 hover:border-sky-500/30 active:scale-95 transition-all flex-shrink-0 flex items-center gap-1">
-              <span>📖</span> <span>Theory</span>
-            </button>
-            <button type="button" onclick="setQuickFocusTag('✍️ PYQ Practice')" class="px-2.5 py-1 rounded-xl st-glass text-[var(--st-text-muted)] hover:text-sky-500 hover:border-sky-500/30 active:scale-95 transition-all flex-shrink-0 flex items-center gap-1">
-              <span>✍️</span> <span>PYQs</span>
-            </button>
-            <button type="button" onclick="setQuickFocusTag('🔁 Revision Notes')" class="px-2.5 py-1 rounded-xl st-glass text-[var(--st-text-muted)] hover:text-sky-500 hover:border-sky-500/30 active:scale-95 transition-all flex-shrink-0 flex items-center gap-1">
-              <span>🔁</span> <span>Revision</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 5-Second Rule Procrastination Buster & Strike Counter Twin Pods -->
-        <div class="grid grid-cols-2 gap-2.5 text-xs text-left">
-          <!-- 5-Second Rule Launch Pod -->
-          <button type="button" onclick="start5SecondLaunch()" id="btn5SecLaunch" class="p-3 rounded-2xl st-subtle border border-sky-500/25 bg-gradient-to-br from-sky-500/5 to-transparent flex items-center justify-between active:scale-95 transition-all group shadow-sm hover:border-sky-500/50">
-            <div class="min-w-0 flex-1 pr-1">
-              <span class="font-extrabold text-[var(--st-text-head)] block text-[11px] group-hover:text-sky-500 transition-colors">5-Sec Launch</span>
-              <span class="text-[9px] text-[var(--st-text-muted)] font-mono block mt-0.5 truncate" id="lbl5SecText">Beat Procrastination</span>
-            </div>
-            <div class="w-8 h-8 rounded-xl bg-sky-500/10 text-sky-500 flex items-center justify-center text-base flex-shrink-0 group-hover:scale-110 transition-transform">
-              🚀
-            </div>
-          </button>
-
-          <!-- Distraction Strike Jar Pod -->
-          <button type="button" onclick="recordDistractionStrike()" class="p-3 rounded-2xl st-subtle border border-rose-500/25 bg-gradient-to-br from-rose-500/5 to-transparent flex items-center justify-between active:scale-95 transition-all group shadow-sm hover:border-rose-500/50">
-            <div class="min-w-0 flex-1 pr-1">
-              <span class="font-extrabold text-rose-500 block text-[11px]">Distraction Jar</span>
-              <span class="text-[9px] text-[var(--st-text-muted)] font-mono block mt-0.5"><b id="lblDistractionStrikes" class="text-rose-500 font-bold">0</b> Strikes Today</span>
-            </div>
-            <div class="w-8 h-8 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center text-base flex-shrink-0 group-hover:scale-110 transition-transform">
-              🫙
-            </div>
-          </button>
-        </div>
-
-        <!-- Segmented Preset Slider Dock -->
-        <div class="flex items-center justify-between gap-1 p-1 rounded-2xl st-subtle text-[11px] font-bold overflow-x-auto no-scrollbar border border-[var(--st-border)] shadow-inner">
-          <button type="button" onclick="setTimerPreset(25, 'pomodoro')" id="btnPomoMode" class="flex-1 py-1.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-black whitespace-nowrap px-2.5 shadow-md shadow-sky-500/30">25m</button>
-          <button type="button" onclick="setTimerPreset(50, 'ultradian')" id="btnUltradianMode" class="flex-1 py-1.5 rounded-xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] whitespace-nowrap px-2.5 transition-colors">50m</button>
-          <button type="button" onclick="setTimerPreset(90, 'marathon')" id="btnMarathonMode" class="flex-1 py-1.5 rounded-xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] whitespace-nowrap px-2.5 transition-colors">90m</button>
-          <button type="button" onclick="setTimerPreset(5, 'short')" id="btnShortMode" class="flex-1 py-1.5 rounded-xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] whitespace-nowrap px-2.5 transition-colors">5m</button>
-          <button type="button" onclick="setTimerPreset(15, 'long')" id="btnLongMode" class="flex-1 py-1.5 rounded-xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] whitespace-nowrap px-2.5 transition-colors">15m</button>
-          <button type="button" onclick="setStopwatchMode()" id="btnStopwatchMode" class="flex-1 py-1.5 rounded-xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] whitespace-nowrap px-2.5 transition-colors">⏱️ SW</button>
-        </div>
-
-        <!-- Custom Minutes & Seconds Controls -->
-        <div class="p-2 rounded-2xl st-subtle flex items-center justify-center gap-2 text-xs font-mono border border-[var(--st-border)]">
-          <div class="flex items-center gap-1">
-            <input type="number" id="inputCustomMinutes" min="0" max="180" value="25" class="w-12 py-1 rounded-xl st-glass text-center font-black text-sky-600 dark:text-sky-400 outline-none border border-[var(--st-border)]">
-            <span class="font-bold text-[var(--st-text-muted)] text-[11px]">m :</span>
-          </div>
-          <div class="flex items-center gap-1">
-            <input type="number" id="inputCustomSeconds" min="0" max="59" value="0" class="w-12 py-1 rounded-xl st-glass text-center font-black text-sky-600 dark:text-sky-400 outline-none border border-[var(--st-border)]">
-            <span class="font-bold text-[var(--st-text-muted)] text-[11px]">s</span>
-          </div>
-          <button type="button" onclick="applyCustomHmsInput()" class="px-3 py-1 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/30 text-[10px] font-black active:scale-95 transition-all">Apply</button>
-        </div>
-
-        <!-- Prime Precision Chronometer Core -->
-        <div class="relative w-64 h-64 mx-auto flex items-center justify-center my-2">
-          <!-- Subtle Orbit Guides -->
-          <div class="absolute inset-2 rounded-full border-2 border-dashed border-sky-500/15 pointer-events-none" style="animation: stRotateRing 75s linear infinite;"></div>
-          <div class="absolute inset-5 rounded-full border border-sky-500/10 pointer-events-none"></div>
-
-          <!-- SVG Progress Ring -->
-          <svg class="w-full h-full transform -rotate-90">
-            <circle cx="50%" cy="50%" r="42%" stroke="currentColor" stroke-width="6" class="text-slate-200 dark:text-slate-800" fill="transparent"/>
-            <circle id="timerProgressGlow" cx="50%" cy="50%" r="42%" stroke="rgba(56, 189, 248, 0.45)" stroke-width="12" stroke-linecap="round" fill="transparent" stroke-dasharray="720" stroke-dashoffset="0" class="transition-all duration-300 blur-[3px]"/>
-            <circle id="timerProgressCircle" cx="50%" cy="50%" r="42%" stroke="url(#timerGradient)" stroke-width="7" stroke-linecap="round" fill="transparent" stroke-dasharray="720" stroke-dashoffset="0" class="transition-all duration-300"/>
-            <defs>
-              <linearGradient id="timerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#38bdf8" />
-                <stop offset="50%" stop-color="#0284c7" />
-                <stop offset="100%" stop-color="#4f46e5" />
-              </linearGradient>
-            </defs>
-          </svg>
-
-          <!-- Inside Center Display -->
-          <div class="absolute flex flex-col items-center select-none">
-            <div class="flex items-baseline justify-center font-mono font-black text-[var(--st-text-head)] tracking-tight">
-              <span id="timerMinsDisplay" class="text-4xl sm:text-5xl">25</span>
-              <span class="text-3xl text-sky-500 mx-0.5 animate-pulse">:</span>
-              <span id="timerSecsDisplay" class="text-4xl sm:text-5xl">00</span>
-              <span class="text-xl text-sky-500/70 ml-1 font-bold">:</span>
-              <span id="timerMsDisplay" class="text-xl text-sky-600 dark:text-sky-400 font-bold w-7 text-left">00</span>
-            </div>
-            
-            <div class="flex items-center gap-1.5 mt-2">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 st-radar-dot" id="timerStatusDot"></span>
-              <span id="timerSubjectTag" class="text-[10px] font-bold text-sky-600 dark:text-sky-400 px-2.5 py-0.5 rounded-full bg-sky-500/10 border border-sky-500/20 truncate max-w-[160px]">
-                Deep Study Session
-              </span>
-            </div>
-
-            <span id="sessionEndTimeDisplay" class="text-[10px] font-mono text-[var(--st-text-muted)] mt-1.5 block">Finishes at --:--</span>
-            <span id="sessionProgressPct" class="text-[9px] font-mono text-[var(--st-text-muted)] block">Progress: 0%</span>
-          </div>
-        </div>
-
-        <!-- Timer Controls (Vibrant Primary Start + Tactile Actions) -->
-        <div class="flex items-center justify-center gap-2.5">
-          <button type="button" onclick="toggleTimerPlay()" id="btnTimerStart" class="flex-1 py-3.5 px-4 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 text-white font-black text-sm shadow-xl shadow-sky-500/30 flex items-center justify-center gap-2 active:scale-95 hover:brightness-110 transition-all">
-            <span id="timerPlayIcon" class="text-base">▶</span> <span id="timerPlayText">Start Session</span>
-          </button>
-          
-          <button type="button" onclick="resetTimer()" class="w-12 h-12 rounded-2xl st-subtle border border-[var(--st-border)] text-base flex items-center justify-center text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] active:scale-90 transition-all shadow-sm" title="Reset Timer">
-            ↺
-          </button>
-          
-          <button type="button" onclick="toggleZenFocusMode()" class="w-12 h-12 rounded-2xl st-subtle border border-indigo-500/30 text-base flex items-center justify-center active:scale-90 transition-all text-indigo-500 shadow-sm" id="btnZenDeskToggle" title="Zen Desk Fullscreen">
-            🧘
-          </button>
-        </div>
-
-        <!-- Today Focus Stats Battery & Flow Momentum Gauge -->
-        <div class="grid grid-cols-3 gap-2 text-center text-xs pt-1">
-          <div class="p-2.5 rounded-2xl st-subtle border border-sky-500/20 bg-sky-500/5">
-            <span class="text-[8.5px] uppercase font-black tracking-wider text-[var(--st-text-muted)] block">Done Pomos</span>
-            <span id="metricCompletedPomos" class="text-xl font-black font-mono text-sky-600 dark:text-sky-400 mt-0.5 block">0</span>
-          </div>
-          <div class="p-2.5 rounded-2xl st-subtle border border-emerald-500/20 bg-emerald-500/5">
-            <span class="text-[8.5px] uppercase font-black tracking-wider text-[var(--st-text-muted)] block">Deep Time</span>
-            <span id="metricFocusDeskTime" class="text-xl font-black font-mono text-emerald-500 mt-0.5 block">0m</span>
-          </div>
-          <div class="p-2.5 rounded-2xl st-subtle border border-indigo-500/20 bg-indigo-500/5">
-            <span class="text-[8.5px] uppercase font-black tracking-wider text-[var(--st-text-muted)] block">Flow Momentum</span>
-            <span id="lblFlowMomentum" class="text-xl font-black font-mono text-indigo-500 mt-0.5 block">100%</span>
-          </div>
-        </div>
-
-        <!-- Log Session Time to Subject Strip -->
-        <div class="p-2.5 rounded-2xl st-subtle border border-[var(--st-border)] flex items-center gap-2 text-left">
-          <div class="relative flex-1">
-            <select id="selectFocusSubjectLog" class="w-full pl-3 pr-7 py-2 rounded-xl bg-[var(--st-card)] text-xs outline-none font-bold text-[var(--st-text-head)] border border-[var(--st-border)] appearance-none cursor-pointer"></select>
-            <span class="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-[9px] text-[var(--st-text-muted)]">▼</span>
-          </div>
-          <button type="button" onclick="logSessionTimeToSubject()" class="px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-500/20 active:scale-95 transition-all flex-shrink-0 flex items-center gap-1">
-            <span>Log</span> <span>+</span>
-          </button>
-        </div>
-
-        <!-- 3-Track Ambient Neuro Sound Mixer (Mixer 4.0) -->
-        <div class="p-3.5 rounded-2xl st-subtle border border-indigo-500/25 bg-gradient-to-br from-indigo-500/5 to-transparent space-y-2.5 text-left">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
-              <span>🎧</span> <span>3-Track Neuro Ambient Mixer</span>
-            </span>
-            <button type="button" onclick="stopAmbientSound()" class="text-[10px] text-rose-500 font-bold hover:underline px-2 py-0.5 rounded-lg bg-rose-500/10">Mute All</button>
-          </div>
-          
-          <div class="grid grid-cols-3 gap-2 text-[10px] font-mono">
-            <!-- Track 1: Rain -->
-            <div class="p-2 rounded-xl st-glass border border-[var(--st-border)] space-y-1">
-              <div class="flex justify-between items-center text-[9px]"><span>🌧️ Rain</span><span id="lblRainVol" class="font-bold text-sky-500">20%</span></div>
-              <input type="range" min="0" max="1" step="0.05" value="0.2" oninput="adjustMultiTrackVolume('rain', this.value)" class="w-full accent-sky-500 cursor-pointer h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg">
-            </div>
-            <!-- Track 2: Brown Noise -->
-            <div class="p-2 rounded-xl st-glass border border-[var(--st-border)] space-y-1">
-              <div class="flex justify-between items-center text-[9px]"><span>🌊 Brown</span><span id="lblBrownVol" class="font-bold text-amber-500">0%</span></div>
-              <input type="range" min="0" max="1" step="0.05" value="0" oninput="adjustMultiTrackVolume('brown', this.value)" class="w-full accent-amber-500 cursor-pointer h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg">
-            </div>
-            <!-- Track 3: 40Hz Gamma -->
-            <div class="p-2 rounded-xl st-glass border border-[var(--st-border)] space-y-1">
-              <div class="flex justify-between items-center text-[9px]"><span>🧠 40Hz</span><span id="lblBinauralVol" class="font-bold text-indigo-500">0%</span></div>
-              <input type="range" min="0" max="1" step="0.05" value="0" oninput="adjustMultiTrackVolume('binaural', this.value)" class="w-full accent-indigo-500 cursor-pointer h-1.5 bg-slate-200 dark:bg-slate-700 rounded-lg">
-            </div>
-          </div>
-        </div>
-
-        <div class="hidden">
-          <span id="focusEfficiencyBadge"></span>
-          <span id="deepWorkGoalPercent"></span>
-          <div id="deepWorkProgressBar"></div>
-          <div id="pomodoroOrbsContainer"></div>
-          <input type="range" id="ambientVolumeSlider" value="0.2">
-          <div id="distractionChecksList">
-            <input type="checkbox" id="distract0">
-            <input type="checkbox" id="distract1">
-            <input type="checkbox" id="distract2">
-            <input type="checkbox" id="distract3">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= TAB 4: MOCK TEST & PYQ LOG ================= -->
-    <section id="tabContentMocks" class="hidden space-y-4">
-      
-      <!-- PRIME EXECUTIVE CUTOFF & SOLVING SPEED TELEMETRY TWIN PODS -->
-      <div class="grid grid-cols-2 gap-3 text-xs">
-        <!-- Pod 1: Cutoff Clearance Probability -->
-        <div class="relative overflow-hidden st-glass p-3.5 rounded-3xl border border-indigo-500/25 space-y-1.5 shadow-lg bg-gradient-to-br from-indigo-500/10 via-transparent to-sky-500/5 group hover:border-indigo-500/40 transition-all">
-          <div class="flex items-center justify-between">
-            <span class="text-[9.5px] uppercase font-black tracking-wider text-indigo-600 dark:text-indigo-400 flex items-center gap-1">
-              <span>🎯</span> <span>Cutoff Probability</span>
-            </span>
-            <span class="relative flex h-2 w-2">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
-            </span>
-          </div>
-          <div class="my-1">
-            <span id="metricCutoffProbGauge" class="text-xl font-display font-black font-mono text-indigo-600 dark:text-indigo-400 block leading-tight">
-              82% Safe Zone
-            </span>
-          </div>
-          <span class="text-[9px] font-mono text-[var(--st-text-muted)] block">Based on accuracy & difficulty</span>
-        </div>
-
-        <!-- Pod 2: Solving Speed -->
-        <div class="relative overflow-hidden st-glass p-3.5 rounded-3xl border border-emerald-500/25 space-y-1.5 shadow-lg bg-gradient-to-br from-emerald-500/10 via-transparent to-teal-500/5 group hover:border-emerald-500/40 transition-all">
-          <div class="flex items-center justify-between">
-            <span class="text-[9.5px] uppercase font-black tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-              <span>⚡</span> <span>Solving Speed</span>
-            </span>
-            <span class="text-[9px] font-mono font-bold text-emerald-500 bg-emerald-500/10 px-1.5 py-0.2 rounded">PEAK</span>
-          </div>
-          <div class="my-1">
-            <span id="metricQuestionsPerMin" class="text-xl font-display font-black font-mono text-emerald-600 dark:text-emerald-400 block leading-tight">
-              1.4 Qs/min
-            </span>
-          </div>
-          <span class="text-[9px] font-mono text-[var(--st-text-muted)] block">Real-time questions pace</span>
-        </div>
-      </div>
-
-      <!-- PRIME EXECUTIVE LOG NEW MOCK TEST CONSOLE -->
-      <div class="relative overflow-hidden st-glass rounded-3xl p-5 space-y-4 border border-sky-500/25 shadow-2xl bg-gradient-to-br from-white/95 via-sky-50/30 to-indigo-50/20 dark:from-slate-900/95 dark:via-slate-900/90 dark:to-sky-950/25">
-        
-        <!-- Ambient Radial Glow Accent Orbs -->
-        <div class="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-gradient-to-tr from-sky-400/20 to-blue-600/25 blur-2xl pointer-events-none"></div>
-        <div class="absolute -bottom-10 -left-10 w-28 h-28 rounded-full bg-gradient-to-tr from-indigo-500/15 to-emerald-500/15 blur-2xl pointer-events-none"></div>
-
-        <!-- Header: Avatar, Brand Tag, Title & Counter Badge -->
-        <div class="flex items-center justify-between pb-3 border-b border-[var(--st-border)] relative">
-          <div class="flex items-center gap-3 min-w-0 flex-1">
-            <div class="relative flex-shrink-0">
-              <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-500 via-blue-600 to-indigo-600 flex items-center justify-center text-white text-lg font-black shadow-md shadow-sky-500/25 ring-2 ring-sky-400/20">
-                📝
-              </div>
-              <span class="absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-              </span>
-            </div>
-
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-[9px] font-black uppercase tracking-wider text-sky-600 dark:text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-md font-mono border border-sky-500/20">
-                  Assessment Telemetry
-                </span>
-              </div>
-              <h3 class="font-display font-extrabold text-sm sm:text-base text-[var(--st-text-head)] truncate mt-0.5">
-                Log New Mock Test
-              </h3>
-            </div>
-          </div>
-
-          <span class="text-xs font-mono font-black text-sky-600 dark:text-sky-400 bg-sky-500/10 px-2.5 py-1 rounded-xl border border-sky-500/20 shadow-sm flex-shrink-0" id="totalMocksCountBadge">
-            0 Tests
-          </span>
-        </div>
-
-        <!-- Inputs Form Container -->
-        <div class="space-y-3 pt-0.5">
-          <!-- Mock Test Name -->
-          <div class="space-y-1">
-            <label class="block text-[10px] font-black uppercase tracking-wider text-[var(--st-text-muted)] flex items-center justify-between">
-              <span>Mock Test Name</span>
-              <span class="text-sky-500 font-mono font-bold">*Required</span>
-            </label>
-            <div class="relative flex items-center group">
-              <span class="absolute left-3.5 text-slate-400 text-sm pointer-events-none group-focus-within:text-sky-500 transition-colors">📑</span>
-              <input type="text" id="inputMockTitle" placeholder="e.g., Full Mock 05 (UPSC Prelims)" class="w-full pl-10 pr-3.5 py-2.5 rounded-2xl st-subtle text-xs font-bold text-[var(--st-text-head)] placeholder:text-[var(--st-text-muted)] outline-none border border-[var(--st-border)] focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 shadow-inner transition-all">
-            </div>
-          </div>
-          
-          <!-- Score Obtained & Total Marks -->
-          <div class="grid grid-cols-2 gap-2.5">
-            <div class="p-3 rounded-2xl st-subtle border border-[var(--st-border)] space-y-1 bg-black/[0.02] dark:bg-white/[0.02]">
-              <div class="flex items-center justify-between text-[10px]">
-                <label class="font-black uppercase tracking-wider text-[var(--st-text-muted)]">Score Obtained</label>
-                <span class="text-sky-500 font-mono font-bold">Marks</span>
-              </div>
-              <input type="number" id="inputMockScore" placeholder="134" class="w-full bg-transparent text-base font-mono font-black text-sky-600 dark:text-sky-400 outline-none">
-              <span class="text-[9px] text-[var(--st-text-muted)] block font-mono">Net positive marks</span>
-            </div>
-
-            <div class="p-3 rounded-2xl st-subtle border border-[var(--st-border)] space-y-1 bg-black/[0.02] dark:bg-white/[0.02]">
-              <div class="flex items-center justify-between text-[10px]">
-                <label class="font-black uppercase tracking-wider text-[var(--st-text-muted)]">Total Marks</label>
-                <span class="text-[var(--st-text-muted)] font-mono font-bold">Max</span>
-              </div>
-              <input type="number" id="inputMockTotal" value="200" placeholder="200" class="w-full bg-transparent text-base font-mono font-black text-[var(--st-text-head)] outline-none">
-              <span class="text-[9px] text-[var(--st-text-muted)] block font-mono">Paper maximum</span>
-            </div>
-          </div>
-
-          <!-- Accuracy % & Percentile %ile -->
-          <div class="grid grid-cols-2 gap-2.5">
-            <div class="p-3 rounded-2xl st-subtle border border-[var(--st-border)] space-y-1 bg-black/[0.02] dark:bg-white/[0.02]">
-              <div class="flex items-center justify-between text-[10px]">
-                <label class="font-black uppercase tracking-wider text-[var(--st-text-muted)]">Accuracy %</label>
-                <span class="text-emerald-500 font-mono font-bold">Target &gt;85%</span>
-              </div>
-              <input type="number" id="inputMockAccuracy" placeholder="88.5" step="0.1" class="w-full bg-transparent text-base font-mono font-black text-emerald-500 outline-none">
-              <span class="text-[9px] text-[var(--st-text-muted)] block font-mono">Correct / attempted</span>
-            </div>
-
-            <div class="p-3 rounded-2xl st-subtle border border-[var(--st-border)] space-y-1 bg-black/[0.02] dark:bg-white/[0.02]">
-              <div class="flex items-center justify-between text-[10px]">
-                <label class="font-black uppercase tracking-wider text-[var(--st-text-muted)]">Percentile %ile</label>
-                <span class="text-indigo-500 font-mono font-bold">AIR Rank</span>
-              </div>
-              <input type="number" id="inputMockPercentile" placeholder="96.4" step="0.1" class="w-full bg-transparent text-base font-mono font-black text-indigo-500 outline-none">
-              <span class="text-[9px] text-[var(--st-text-muted)] block font-mono">Relative standing</span>
-            </div>
-          </div>
-
-          <!-- Negative Error Classification: Mistake DNA Diagnostics -->
-          <div class="p-3 rounded-2xl st-subtle border border-rose-500/25 bg-gradient-to-r from-rose-500/5 via-transparent to-transparent space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-[10px] uppercase font-black tracking-wider text-rose-500 flex items-center gap-1">
-                <span>⚠️</span> <span>Negative Error Classification (Mistake DNA)</span>
-              </span>
-              <span class="text-[9px] font-mono text-[var(--st-text-muted)]">Count of Wrong Qs</span>
-            </div>
-            
-            <div class="grid grid-cols-4 gap-2 text-center text-xs font-mono">
-              <!-- Silly Mistake -->
-              <div class="p-2 rounded-xl st-glass border border-amber-500/25 space-y-1 shadow-sm">
-                <span class="text-[8.5px] uppercase font-black text-amber-500 block">⚡ Silly</span>
-                <input type="number" id="inputErrSilly" placeholder="0" min="0" class="w-full bg-transparent text-center font-black text-xs text-amber-500 outline-none">
-              </div>
-              <!-- Concept Gap -->
-              <div class="p-2 rounded-xl st-glass border border-rose-500/25 space-y-1 shadow-sm">
-                <span class="text-[8.5px] uppercase font-black text-rose-500 block">🧠 Concept</span>
-                <input type="number" id="inputErrConcept" placeholder="0" min="0" class="w-full bg-transparent text-center font-black text-xs text-rose-500 outline-none">
-              </div>
-              <!-- Time Pressure -->
-              <div class="p-2 rounded-xl st-glass border border-sky-500/25 space-y-1 shadow-sm">
-                <span class="text-[8.5px] uppercase font-black text-sky-500 block">⏱️ Time</span>
-                <input type="number" id="inputErrTime" placeholder="0" min="0" class="w-full bg-transparent text-center font-black text-xs text-sky-500 outline-none">
-              </div>
-              <!-- Guesswork -->
-              <div class="p-2 rounded-xl st-glass border border-purple-500/25 space-y-1 shadow-sm">
-                <span class="text-[8.5px] uppercase font-black text-purple-500 block">🎲 Guess</span>
-                <input type="number" id="inputErrGuess" placeholder="0" min="0" class="w-full bg-transparent text-center font-black text-xs text-purple-500 outline-none">
-              </div>
-            </div>
-          </div>
-
-          <!-- Add to Mock Log Primary CTA Action -->
-          <button type="button" onclick="addNewMockEntry()" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 text-white font-black text-xs shadow-xl shadow-sky-500/30 flex items-center justify-center gap-2 active:scale-95 hover:brightness-110 transition-all">
-            <span>Add to Mock Log</span>
-            <span>🚀</span>
-          </button>
-        </div>
-
-      </div>
-
-      <!-- Mocks Accuracy Chart -->
-      <div class="relative overflow-hidden st-glass p-4 sm:p-5 rounded-3xl space-y-4 border border-sky-500/25 shadow-2xl bg-gradient-to-br from-white/95 via-sky-50/30 to-indigo-50/20 dark:from-slate-900/95 dark:via-slate-900/90 dark:to-sky-950/25">
-          
-          <!-- Ambient Radial Glow Accent -->
-          <div class="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-gradient-to-tr from-sky-400/20 to-blue-600/25 blur-3xl pointer-events-none"></div>
-          <div class="absolute -bottom-10 -left-10 w-28 h-28 rounded-full bg-gradient-to-tr from-rose-500/10 to-indigo-500/15 blur-2xl pointer-events-none"></div>
-
-          <!-- Header: Title, Telemetry Chip & Status (Fixed clipping & truncation) -->
-          <div class="flex items-center justify-between gap-3 pb-3 border-b border-[var(--st-border)] relative">
-            <div class="flex items-center gap-3 min-w-0 flex-1">
-              <div class="relative flex-shrink-0">
-                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-500 via-blue-600 to-indigo-600 flex items-center justify-center text-white text-lg font-black shadow-md shadow-sky-500/30 ring-2 ring-sky-400/20">
-                  📈
-                </div>
-                <span class="absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5">
-                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-                </span>
-              </div>
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="text-[9px] font-black uppercase tracking-wider text-sky-600 dark:text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-md font-mono border border-sky-500/20">
-                    Performance Telemetry
-                  </span>
-                </div>
-                <h4 class="font-display font-extrabold text-sm sm:text-base text-[var(--st-text-head)] leading-snug mt-0.5">
-                  Mock Test Progress & Accuracy Curve
-                </h4>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl st-subtle border border-sky-500/25 bg-sky-500/5 shadow-sm flex-shrink-0">
-              <span class="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse"></span>
-              <span class="text-[10px] font-mono font-black text-sky-600 dark:text-sky-400 whitespace-nowrap">
-                Live Trajectory
-              </span>
-            </div>
-          </div>
-
-          <!-- Chart Canvas Frame with Cyber Frame Accents -->
-          <div class="relative p-3 rounded-2xl st-subtle border border-[var(--st-border)] bg-black/[0.02] dark:bg-white/[0.02] shadow-inner overflow-hidden">
-            <div class="h-48 w-full relative">
-              <canvas id="chartMocksCanvas"></canvas>
-            </div>
-          </div>
-
-          <!-- Prime Penalty Marks Lost & Rank Drop Telemetry Pod (FIXED LAYOUT) -->
-          <div class="p-4 rounded-2xl st-subtle border border-rose-500/25 bg-gradient-to-r from-rose-500/10 via-rose-500/5 to-transparent space-y-3 shadow-sm">
-            <div class="flex items-start justify-between gap-3 flex-wrap">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="w-10 h-10 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-lg text-rose-500 flex-shrink-0 shadow-inner">
-                  📉
-                </div>
-                <div>
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="font-extrabold text-rose-500 text-xs sm:text-sm uppercase tracking-wider">
-                      Penalty Marks Lost
-                    </span>
-                    <span class="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-500 border border-rose-500/25">
-                      Negative Impact
-                    </span>
-                  </div>
-                  <p class="text-[11px] text-[var(--st-text-muted)] font-mono mt-0.5 whitespace-normal">
-                    Estimated all-India rank penalty from incorrect attempts
-                  </p>
-                </div>
-              </div>
-
-              <!-- High-Contrast Digital Metric Badges -->
-              <div class="flex items-center gap-2 font-mono flex-shrink-0 ml-auto">
-                <div class="text-right">
-                  <span id="metricNegativeMarksLost" class="font-black text-base sm:text-lg text-rose-500 bg-rose-500/10 px-3 py-1.5 rounded-xl border border-rose-500/25 shadow-sm inline-block">
-                    -0.0 Marks
-                  </span>
-                </div>
-                <div>
-                  <span id="metricEstimatedRankDrop" class="text-xs font-black text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2.5 py-1.5 rounded-xl border border-amber-500/25 shadow-sm inline-block">
-                    ~0 Ranks
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tests Table Container / Empty State Screen -->
-          <div class="overflow-x-auto no-scrollbar max-h-60 pt-1">
-            <table class="w-full text-left text-xs"><tbody id="tableMocksBody"></tbody></table>
-          </div>
-        </div>
-      </section>
-
       <!-- ================= TAB 5: FEYNMAN ACTIVE RECALL PRIME EXECUTIVE ================= -->
       <section id="tabContentFeynman" class="hidden space-y-4">
         
@@ -1567,233 +1124,6 @@
           
           <div class="overflow-y-auto no-scrollbar max-h-80 space-y-3" id="feynmanCardsContainer"></div>
         </div>
-      </section>
-
-      <!-- ================= TAB 6: WAR ROOM VIEW ================= -->
-      <section id="tabContentWarroom" class="hidden space-y-4">
-        
-        <!-- PRIME EXECUTIVE WAR ROOM COMMAND HUB -->
-        <div class="relative overflow-hidden rounded-3xl st-glass border border-amber-500/25 p-5 shadow-2xl space-y-4 bg-gradient-to-br from-white/95 via-amber-50/25 to-indigo-50/20 dark:from-slate-900/95 dark:via-slate-900/90 dark:to-amber-950/25">
-          
-          <!-- Ambient Decorative Radial Glow Spheres -->
-          <div class="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-gradient-to-tr from-amber-400/20 to-orange-500/25 blur-3xl pointer-events-none"></div>
-          <div class="absolute -bottom-10 -left-10 w-28 h-28 rounded-full bg-gradient-to-tr from-indigo-500/15 to-rose-500/15 blur-2xl pointer-events-none"></div>
-
-          <!-- Header: 3D Squircle Avatar, Brand Pill & Digital Readiness Gauge -->
-          <div class="flex items-center justify-between pb-3 border-b border-[var(--st-border)] relative">
-            <div class="flex items-center gap-3 min-w-0 flex-1">
-              <div class="relative flex-shrink-0">
-                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-500 via-orange-600 to-rose-600 flex items-center justify-center text-white text-xl font-black shadow-md shadow-amber-500/25 ring-2 ring-amber-400/25">
-                  ⚔️
-                </div>
-                <span class="absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5">
-                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-                </span>
-              </div>
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="text-[9px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-md font-mono border border-amber-500/20">
-                    Tactical Strategy & Triage
-                  </span>
-                </div>
-                <h2 class="font-display font-extrabold text-sm sm:text-base text-[var(--st-text-head)] truncate mt-0.5">
-                  Exam War Room
-                </h2>
-                <p class="text-[10px] text-[var(--st-text-muted)] truncate mt-0.5">
-                  Syllabus triage, weak area diagnostics, and final countdown checklist
-                </p>
-              </div>
-            </div>
-
-            <!-- Digital Readiness Gauge Badge -->
-            <div class="text-right flex-shrink-0">
-              <span id="warroomReadinessScore" class="text-lg sm:text-xl font-display font-black font-mono text-amber-500 bg-amber-500/10 px-3 py-1 rounded-2xl border border-amber-500/25 shadow-sm inline-block">
-                0% Ready
-              </span>
-              <span class="text-[8.5px] font-mono text-[var(--st-text-muted)] block mt-0.5">Readiness Index</span>
-            </div>
-          </div>
-
-          <!-- Live Combat Progress Bar -->
-          <div class="p-3 rounded-2xl st-subtle border border-[var(--st-border)] space-y-1.5 bg-black/[0.02] dark:bg-white/[0.02]">
-            <div class="flex items-center justify-between text-[10px] font-mono">
-              <span class="text-[var(--st-text-muted)] flex items-center gap-1.5 font-bold uppercase tracking-wider">
-                <span>🛡️</span> <span>Syllabus Defended</span>
-              </span>
-              <span class="text-amber-500 font-bold" id="warroomTargetGoalRatio">Syllabus Triage Active</span>
-            </div>
-            <div class="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
-              <div id="warroomReadinessProgressBar" class="h-full bg-gradient-to-r from-rose-500 via-amber-500 to-emerald-500 rounded-full transition-all duration-700" style="width: 0%"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- PRIME 48-HOUR PRE-EXAM KIT & ADMIT CARD AUDITOR -->
-        <div class="relative overflow-hidden st-glass p-5 rounded-3xl space-y-3.5 border border-sky-500/25 shadow-xl bg-gradient-to-br from-white/95 via-sky-50/20 to-indigo-50/20 dark:from-slate-900/95 dark:via-slate-900/90 dark:to-sky-950/25">
-          
-          <!-- Section Title & Counter Pill -->
-          <div class="flex items-center justify-between pb-2.5 border-b border-[var(--st-border)]">
-            <div class="flex items-center gap-2.5 min-w-0 flex-1">
-              <div class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-sky-500 to-blue-600 flex items-center justify-center text-white text-base font-black shadow-md shadow-sky-500/20 flex-shrink-0">
-                🎒
-              </div>
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-[9px] font-black uppercase tracking-wider text-sky-600 dark:text-sky-400 bg-sky-500/10 px-1.5 py-0.2 rounded font-mono">
-                    Mandatory Protocol
-                  </span>
-                </div>
-                <h3 class="font-display font-extrabold text-xs sm:text-sm text-[var(--st-text-head)] truncate mt-0.5">
-                  Final 48-Hour Pre-Exam Kit Audit
-                </h3>
-              </div>
-            </div>
-
-            <span id="lblKitAuditProgress" class="text-xs font-mono font-black text-emerald-500 bg-emerald-500/10 px-2.5 py-1 rounded-xl border border-emerald-500/25 shadow-sm flex-shrink-0">
-              0/4 Ready
-            </span>
-          </div>
-
-          <!-- Tactile Checklist Cards -->
-          <div class="space-y-2 text-xs font-medium">
-            <!-- Item 1: Admit Card -->
-            <label class="flex items-center gap-3 p-3 rounded-2xl st-subtle border border-[var(--st-border)] hover:border-sky-500/40 cursor-pointer select-none transition-all group shadow-sm bg-black/[0.01] dark:bg-white/[0.01]">
-              <input type="checkbox" onchange="toggleKitItem(0)" id="kitCheck0" class="w-5 h-5 accent-sky-500 rounded-lg cursor-pointer flex-shrink-0 transition-transform active:scale-90">
-              <div class="min-w-0 flex-1">
-                <span class="font-extrabold text-[var(--st-text-head)] block text-xs group-hover:text-sky-500 transition-colors">
-                  🖨️ 2 Printed Color Copies of Admit Card
-                </span>
-                <span class="text-[10px] text-[var(--st-text-muted)] font-mono block mt-0.5">
-                  Clear barcode & recent passport photo attached
-                </span>
-              </div>
-            </label>
-
-            <!-- Item 2: Government ID -->
-            <label class="flex items-center gap-3 p-3 rounded-2xl st-subtle border border-[var(--st-border)] hover:border-sky-500/40 cursor-pointer select-none transition-all group shadow-sm bg-black/[0.01] dark:bg-white/[0.01]">
-              <input type="checkbox" onchange="toggleKitItem(1)" id="kitCheck1" class="w-5 h-5 accent-sky-500 rounded-lg cursor-pointer flex-shrink-0 transition-transform active:scale-90">
-              <div class="min-w-0 flex-1">
-                <span class="font-extrabold text-[var(--st-text-head)] block text-xs group-hover:text-sky-500 transition-colors">
-                  🪪 Original Government ID Proof
-                </span>
-                <span class="text-[10px] text-[var(--st-text-muted)] font-mono block mt-0.5">
-                  Aadhaar Card / Voter ID / Passport with photocopy
-                </span>
-              </div>
-            </label>
-
-            <!-- Item 3: Stationery -->
-            <label class="flex items-center gap-3 p-3 rounded-2xl st-subtle border border-[var(--st-border)] hover:border-sky-500/40 cursor-pointer select-none transition-all group shadow-sm bg-black/[0.01] dark:bg-white/[0.01]">
-              <input type="checkbox" onchange="toggleKitItem(2)" id="kitCheck2" class="w-5 h-5 accent-sky-500 rounded-lg cursor-pointer flex-shrink-0 transition-transform active:scale-90">
-              <div class="min-w-0 flex-1">
-                <span class="font-extrabold text-[var(--st-text-head)] block text-xs group-hover:text-sky-500 transition-colors">
-                  🖊️ Transparent Ballpoint Pens & Exam Kit
-                </span>
-                <span class="text-[10px] text-[var(--st-text-muted)] font-mono block mt-0.5">
-                  Black/Blue pens, transparent water bottle, analog watch
-                </span>
-              </div>
-            </label>
-
-            <!-- Item 4: Venue Verification -->
-            <label class="flex items-center gap-3 p-3 rounded-2xl st-subtle border border-[var(--st-border)] hover:border-sky-500/40 cursor-pointer select-none transition-all group shadow-sm bg-black/[0.01] dark:bg-white/[0.01]">
-              <input type="checkbox" onchange="toggleKitItem(3)" id="kitCheck3" class="w-5 h-5 accent-sky-500 rounded-lg cursor-pointer flex-shrink-0 transition-transform active:scale-90">
-              <div class="min-w-0 flex-1">
-                <span class="font-extrabold text-[var(--st-text-head)] block text-xs group-hover:text-sky-500 transition-colors">
-                  📍 Exam Center Location & Route Map
-                </span>
-                <span class="text-[10px] text-[var(--st-text-muted)] font-mono block mt-0.5">
-                  Route verified; plan to reach 60 mins prior to gate closure
-                </span>
-              </div>
-            </label>
-          </div>
-        </div>
-
-        <!-- PRIME 4-QUADRANT EISENHOWER STRATEGY MATRIX (Q1 to Q4) -->
-        <div class="space-y-2">
-          <div class="flex items-center justify-between px-1">
-            <h4 class="text-[11px] font-black uppercase tracking-wider text-[var(--st-text-head)] flex items-center gap-1.5">
-              <span>🎯</span> <span>Tactical Syllabus Quadrant</span>
-            </h4>
-            <span class="text-[9px] font-mono font-bold text-sky-500 bg-sky-500/10 px-2 py-0.5 rounded-md">
-              EISENHOWER MATRIX
-            </span>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2.5 text-xs">
-            <!-- Q1: Critical -->
-            <div class="p-3.5 rounded-2xl st-subtle border border-rose-500/30 bg-rose-500/5 space-y-2 shadow-sm">
-              <div class="flex items-center justify-between">
-                <span class="font-black text-rose-500 text-[11px] uppercase tracking-wider flex items-center gap-1">
-                  <span>🚨</span> <span>Q1: Critical</span>
-                </span>
-                <span class="text-[8.5px] font-mono px-1.5 py-0.2 rounded bg-rose-500/15 text-rose-500 font-bold">&lt;40%</span>
-              </div>
-              <div id="quadrantQ1" class="space-y-1.5 text-[10px] text-[var(--st-text-muted)]"></div>
-            </div>
-
-            <!-- Q2: Boosters -->
-            <div class="p-3.5 rounded-2xl st-subtle border border-emerald-500/30 bg-emerald-500/5 space-y-2 shadow-sm">
-              <div class="flex items-center justify-between">
-                <span class="font-black text-emerald-500 text-[11px] uppercase tracking-wider flex items-center gap-1">
-                  <span>⭐</span> <span>Q2: Boosters</span>
-                </span>
-                <span class="text-[8.5px] font-mono px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-500 font-bold">&ge;70%</span>
-              </div>
-              <div id="quadrantQ2" class="space-y-1.5 text-[10px] text-[var(--st-text-muted)]"></div>
-            </div>
-
-            <!-- Q3: Needs Work -->
-            <div class="p-3.5 rounded-2xl st-subtle border border-amber-500/30 bg-amber-500/5 space-y-2 shadow-sm">
-              <div class="flex items-center justify-between">
-                <span class="font-black text-amber-500 text-[11px] uppercase tracking-wider flex items-center gap-1">
-                  <span>⚠️</span> <span>Q3: Needs Work</span>
-                </span>
-                <span class="text-[8.5px] font-mono px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-500 font-bold">&lt;50%</span>
-              </div>
-              <div id="quadrantQ3" class="space-y-1.5 text-[10px] text-[var(--st-text-muted)]"></div>
-            </div>
-
-            <!-- Q4: Routine -->
-            <div class="p-3.5 rounded-2xl st-subtle border border-sky-500/30 bg-sky-500/5 space-y-2 shadow-sm">
-              <div class="flex items-center justify-between">
-                <span class="font-black text-sky-500 text-[11px] uppercase tracking-wider flex items-center gap-1">
-                  <span>🛡️</span> <span>Q4: Routine</span>
-                </span>
-                <span class="text-[8.5px] font-mono px-1.5 py-0.2 rounded bg-sky-500/10 text-sky-500 font-bold">STABLE</span>
-              </div>
-              <div id="quadrantQ4" class="space-y-1.5 text-[10px] text-[var(--st-text-muted)]"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- URGENT REVISION & STRONGHOLD INTELLIGENCE CARDS -->
-        <div class="space-y-3">
-          <!-- Urgent Revision -->
-          <div class="st-glass p-4 rounded-3xl space-y-2.5 border border-rose-500/25 bg-gradient-to-r from-rose-500/10 via-rose-500/5 to-transparent shadow-sm">
-            <div class="flex items-center justify-between">
-              <h4 class="text-xs font-black uppercase text-rose-500 flex items-center gap-1.5 tracking-wider">
-                <span>🚨</span> <span>Urgent Revision Required</span>
-              </h4>
-              <span class="text-[9px] font-mono text-rose-500 font-bold px-1.5 py-0.5 rounded bg-rose-500/15">PRIORITY 1</span>
-            </div>
-            <div id="warroomUrgentList" class="space-y-1.5 text-xs"></div>
-          </div>
-
-          <!-- Stronghold Subjects -->
-          <div class="st-glass p-4 rounded-3xl space-y-2.5 border border-emerald-500/25 bg-gradient-to-r from-emerald-500/10 via-emerald-500/5 to-transparent shadow-sm">
-            <div class="flex items-center justify-between">
-              <h4 class="text-xs font-black uppercase text-emerald-500 flex items-center gap-1.5 tracking-wider">
-                <span>🛡️</span> <span>Stronghold Subjects (Mastered)</span>
-              </h4>
-              <span class="text-[9px] font-mono text-emerald-500 font-bold px-1.5 py-0.5 rounded bg-emerald-500/15">READY</span>
-            </div>
-            <div id="warroomSafeList" class="space-y-1.5 text-xs"></div>
-          </div>
-        </div>
-
       </section>
 
       <!-- ================= TAB 7: ANALYTICS & CHARTS ================= -->
@@ -2255,6 +1585,11 @@
         </div>
       </section>
 
+      <!-- ================= ADD-ON TAB: EXAM SUBJECT & TOPIC TRACKER + TIMETABLE ================= -->
+      <section id="tabContentExamtracker" class="hidden space-y-4">
+        <div id="examSyllabusModuleRoot" class="space-y-4"></div>
+      </section>
+
       <!-- PRIME EXECUTIVE SIGNATURE FOOTER -->
       <footer class="mt-6 mb-2">
         <div class="relative overflow-hidden st-glass rounded-3xl p-5 border border-sky-500/20 shadow-xl space-y-4 text-center bg-gradient-to-br from-white/95 via-sky-50/20 to-indigo-50/15 dark:from-slate-900/95 dark:via-slate-900/90 dark:to-sky-950/25">
@@ -2307,11 +1642,25 @@
           </div>
 
           <!-- Bottom Privacy & Security Protocol Badge with Browser Data Warning -->
-          <div class="pt-2 border-t border-[var(--st-border)] flex flex-col items-center justify-center gap-1.5 font-mono text-[9.5px] text-[var(--st-text-muted)] text-center leading-relaxed">
+          <div class="pt-2 border-t border-[var(--st-border)] flex flex-col items-center justify-center gap-2 font-mono text-[9.5px] text-[var(--st-text-muted)] text-center leading-relaxed">
             <div class="flex items-center justify-center gap-1.5 flex-wrap">
               <span class="text-sky-500">🛡️</span>
               <span class="font-bold text-[var(--st-text-head)]">100% Offline & Private • Zero Cloud Leakage • Persistent Storage</span>
             </div>
+
+            <!-- Footer Backup & Restore Controls -->
+            <div class="w-full max-w-xs mx-auto grid grid-cols-2 gap-2 pt-0.5 font-sans">
+              <button type="button" onclick="window.SmartStudyBackupRestore && window.SmartStudyBackupRestore.backupData()" class="min-h-[42px] px-3 py-2 rounded-2xl st-subtle border border-sky-500/25 hover:border-sky-500/50 bg-sky-500/5 hover:bg-sky-500/10 text-sky-600 dark:text-sky-400 font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-all" title="Download JSON Backup">
+                <span>📥</span>
+                <span>Backup</span>
+              </button>
+              <button type="button" onclick="window.SmartStudyBackupRestore && window.SmartStudyBackupRestore.triggerRestore()" class="min-h-[42px] px-3 py-2 rounded-2xl st-subtle border border-emerald-500/25 hover:border-emerald-500/50 bg-emerald-500/5 hover:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-all" title="Restore from JSON Backup">
+                <span>📤</span>
+                <span>Restore</span>
+              </button>
+              <input type="file" id="footerRestoreJsonInput" accept="application/json,.json" class="hidden" onchange="window.SmartStudyBackupRestore && window.SmartStudyBackupRestore.handleRestoreFile(event)">
+            </div>
+
             <div class="inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 font-sans text-[10px] font-semibold">
               <span>⚠️</span>
               <span>Notice: Clearing your browser cache or site data will permanently erase your local study records.</span>
@@ -2800,7 +2149,6 @@
           <button onclick="closeShortcutsModal()" class="text-slate-400 text-lg">✕</button>
         </div>
         <div class="space-y-1.5">
-          <div class="flex justify-between p-1.5 rounded-lg st-subtle"><span>Pomodoro Start/Pause</span><kbd class="font-mono text-sky-500 font-bold">Space</kbd></div>
           <div class="flex justify-between p-1.5 rounded-lg st-subtle"><span>New Subject</span><kbd class="font-mono text-sky-500 font-bold">N</kbd></div>
           <div class="flex justify-between p-1.5 rounded-lg st-subtle"><span>Daily Notes</span><kbd class="font-mono text-sky-500 font-bold">D</kbd></div>
           <div class="flex justify-between p-1.5 rounded-lg st-subtle"><span>Switch Theme</span><kbd class="font-mono text-sky-500 font-bold">T</kbd></div>
@@ -3449,12 +2797,9 @@
         renderAllComponents();
         initializeCharts();
         refreshMetricsAndCharts();
-        renderMocksSection();
-        populateFocusSubjectOptions();
         setupGlobalHotkeys();
         updateStudentNameDisplay();
         updateXpAndTrophiesUI();
-        initKitAuditorUI();
         initDailyRewardsEngine();
 
         if (!targetExamName) {
@@ -3769,19 +3114,12 @@
     function setupGlobalHotkeys() {
       window.addEventListener('keydown', (e) => {
         if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
-        if (e.key === ' ' || e.code === 'Space') {
-          e.preventDefault();
-          switchTab('focus');
-          toggleTimerPlay();
-        } else if (e.key === 'n' || e.key === 'N') {
+        if (e.key === 'n' || e.key === 'N') {
           e.preventDefault();
           openSubjectModal();
         } else if (e.key === 'd' || e.key === 'D') {
           e.preventDefault();
           openDailyNotesModal();
-        } else if (e.key === 'z' || e.key === 'Z') {
-          e.preventDefault();
-          toggleZenFocusMode();
         } else if (e.key === 't' || e.key === 'T') {
           e.preventDefault();
           toggleAppTheme();
@@ -3824,7 +3162,6 @@
         destroyCharts();
         initializeCharts();
         refreshMetricsAndCharts();
-        renderMocksSection();
       }
     }
 
@@ -3849,15 +3186,14 @@
       applyAppTheme();
       renderAllComponents();
       refreshMetricsAndCharts();
-      renderMocksSection();
-      populateFocusSubjectOptions();
     }
 
     function toggleSoundFx() {
       soundEnabled = !soundEnabled;
       localStorage.setItem('st_sound', soundEnabled);
       const icon = soundEnabled ? '🔊' : '🔇';
-      document.getElementById('btnMobileSound').textContent = icon;
+      const btn = document.getElementById('btnMobileSound');
+      if (btn) btn.textContent = icon;
       if (soundEnabled) playHapticPop(650, 'sine', 0.08);
     }
 
@@ -3876,7 +3212,7 @@
       activeTab = tabId;
       playHapticPop(520, 'sine', 0.05);
 
-      const tabs = ['matrix', 'spacedhub', 'focus', 'mocks', 'feynman', 'warroom', 'analytics'];
+      const tabs = ['matrix', 'spacedhub', 'feynman', 'analytics'];
       tabs.forEach(t => {
         const content = document.getElementById(`tabContent${t.charAt(0).toUpperCase() + t.slice(1)}`);
         const navBtn = document.getElementById(`navBtn_${t}`);
@@ -3884,12 +3220,12 @@
         if (t === tabId) {
           if (content) content.classList.remove('hidden');
           if (navBtn) {
-            navBtn.className = "flex-1 py-2 px-2 rounded-2xl text-white bg-gradient-to-r from-sky-500 to-blue-600 font-extrabold text-[11px] flex flex-col sm:flex-row items-center justify-center gap-1 shadow-md shadow-sky-500/25 transition-all active:scale-95 flex-shrink-0";
+            navBtn.className = "min-h-[44px] py-2 px-1 rounded-2xl text-white bg-gradient-to-r from-sky-500 to-blue-600 font-extrabold text-[11px] flex flex-col sm:flex-row items-center justify-center gap-1 shadow-md shadow-sky-500/25 transition-all active:scale-95";
           }
         } else {
           if (content) content.classList.add('hidden');
           if (navBtn) {
-            navBtn.className = "flex-1 py-2 px-2 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] text-[11px] font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition-all active:scale-95 flex-shrink-0";
+            navBtn.className = "min-h-[44px] py-2 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] text-[11px] font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition-all active:scale-95";
           }
         }
       });
@@ -3901,13 +3237,9 @@
         populateDayComparisonSelectors();
         runDayComparisonAnalysis();
         setTimeout(() => refreshMetricsAndCharts(), 50);
-      } else if (tabId === 'mocks') {
-        setTimeout(() => renderMocksSection(), 50);
       } else if (tabId === 'feynman') {
         populateFeynmanSubjectOptions();
         renderFeynmanCardsList();
-      } else if (tabId === 'warroom') {
-        renderWarRoomView();
       }
     }
 
@@ -4811,94 +4143,6 @@
       showInAppToast(`☀️ ${mins} min sunlight logged! Serotonin boosted.`);
     }
 
-    // ================= 5-SEC LAUNCH & STRIKES =================
-    let fiveSecTimer = null;
-    function start5SecondLaunch() {
-      let count = 5;
-      const btn = document.getElementById('btn5SecLaunch');
-      const text = document.getElementById('lbl5SecText');
-      if (fiveSecTimer) clearInterval(fiveSecTimer);
-
-      fiveSecTimer = setInterval(() => {
-        if (count > 0) {
-          text.textContent = `Countdown: ${count}... Ready!`;
-          playHapticPop(500 + (count * 40), 'sine', 0.06);
-          count--;
-        } else {
-          clearInterval(fiveSecTimer);
-          text.textContent = '🚀 Take Action Now!';
-          playHapticPop(800, 'sine', 0.2);
-          if (!timerRunning) toggleTimerPlay();
-          showInAppToast('🚀 5-Sec Launch: Dive into your study now!');
-        }
-      }, 1000);
-    }
-
-    function recordDistractionStrike() {
-      dailyDistractionStrikes++;
-      localStorage.setItem('st_distract_strikes', dailyDistractionStrikes.toString());
-      document.getElementById('lblDistractionStrikes').textContent = dailyDistractionStrikes.toString();
-      playHapticPop(320, 'sawtooth', 0.1);
-      showInAppToast('🫙 1 distraction logged! Put your phone away.', '⚠️');
-    }
-
-    function adjustMultiTrackVolume(track, volume) {
-      const vol = parseFloat(volume);
-      const ctx = getAudioContext();
-
-      if (track === 'rain') document.getElementById('lblRainVol').textContent = `${Math.round(vol * 100)}%`;
-      if (track === 'brown') document.getElementById('lblBrownVol').textContent = `${Math.round(vol * 100)}%`;
-      if (track === 'binaural') document.getElementById('lblBinauralVol').textContent = `${Math.round(vol * 100)}%`;
-
-      if (vol <= 0.01) {
-        if (multiTrackSources[track]) {
-          try { multiTrackSources[track].stop(); } catch(e) {}
-          multiTrackSources[track] = null;
-        }
-        return;
-      }
-
-      if (!multiTrackSources[track]) {
-        const bufferSize = ctx.sampleRate * 2;
-        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-        const output = noiseBuffer.getChannelData(0);
-        let lastOut = 0.0;
-        for (let i = 0; i < bufferSize; i++) {
-          const white = Math.random() * 2 - 1;
-          if (track === 'brown') {
-            output[i] = (lastOut + (0.02 * white)) / 1.02;
-            lastOut = output[i];
-            output[i] *= 3.5;
-          } else {
-            output[i] = white;
-          }
-        }
-
-        const source = ctx.createBufferSource();
-        source.buffer = noiseBuffer;
-        source.loop = true;
-
-        const filter = ctx.createBiquadFilter();
-        const gain = ctx.createGain();
-
-        if (track === 'rain') { filter.type = 'lowpass'; filter.frequency.value = 850; }
-        if (track === 'brown') { filter.type = 'lowpass'; filter.frequency.value = 320; }
-        if (track === 'binaural') { filter.type = 'lowpass'; filter.frequency.value = 240; }
-
-        source.connect(filter);
-        filter.connect(gain);
-        gain.connect(ctx.destination);
-        source.start();
-
-        multiTrackSources[track] = source;
-        multiTrackGains[track] = gain;
-      }
-
-      if (multiTrackGains[track]) {
-        multiTrackGains[track].gain.setValueAtTime(vol, ctx.currentTime);
-      }
-    }
-
     function bulkCompleteDueRevisions() {
       const todayStr = new Date().toISOString().split('T')[0];
       const logs = appState.spacedLogs || [];
@@ -4925,29 +4169,6 @@
       } else {
         showInAppToast('No pending revisions due today.', '✨');
       }
-    }
-
-    function initKitAuditorUI() {
-      const savedKit = JSON.parse(localStorage.getItem('st_exam_kit') || '{}');
-      let done = 0;
-      for (let i = 0; i < 4; i++) {
-        const el = document.getElementById(`kitCheck${i}`);
-        if (el) {
-          el.checked = !!savedKit[i];
-          if (el.checked) done++;
-        }
-      }
-      const progEl = document.getElementById('lblKitAuditProgress');
-      if (progEl) progEl.textContent = `${done}/4 Ready`;
-    }
-
-    function toggleKitItem(idx) {
-      const savedKit = JSON.parse(localStorage.getItem('st_exam_kit') || '{}');
-      const el = document.getElementById(`kitCheck${idx}`);
-      savedKit[idx] = el ? el.checked : false;
-      localStorage.setItem('st_exam_kit', JSON.stringify(savedKit));
-      initKitAuditorUI();
-      playHapticPop(600, 'sine', 0.05);
     }
 
     function toggleVoiceRecallSimulator() {
@@ -5146,7 +4367,6 @@
       closeSubjectModal();
       renderAllComponents();
       refreshMetricsAndCharts();
-      populateFocusSubjectOptions();
       playHapticPop(720, 'sine', 0.15);
       showInAppToast(`✅ "${name}" added to tracker!`, '🎯');
     }
@@ -5240,7 +4460,6 @@
       renderManageDrawerList();
       renderAllComponents();
       refreshMetricsAndCharts();
-      populateFocusSubjectOptions();
 
       playHapticPop(650, 'sine', 0.1);
       showInAppToast(`✅ Subject "${newName}" updated!`, '💾');
@@ -5253,7 +4472,6 @@
       renderAllComponents();
       refreshMetricsAndCharts();
       renderManageDrawerList();
-      populateFocusSubjectOptions();
       playHapticPop(350, 'sine', 0.08);
       showInAppToast('Subject removed.', '🗑️');
     }
@@ -5266,7 +4484,6 @@
         renderAllComponents();
         refreshMetricsAndCharts();
         renderManageDrawerList();
-        populateFocusSubjectOptions();
         playHapticPop(300, 'sine', 0.1);
         showInAppToast('All subjects removed.', '🗑️');
       }
@@ -5392,285 +4609,6 @@
       }
     }
 
-    // ================= POMODORO ENGINE =================
-    let timerTotalMs = 25 * 60 * 1000;
-    let timerMsLeft = 25 * 60 * 1000;
-    let timerInterval = null;
-    let timerRunning = false;
-    let timerMode = 'pomodoro';
-    let stopwatchMs = 0;
-    let lastTickTime = 0;
-    let completedPomodorosToday = parseInt(localStorage.getItem('st_pomos_today') || '0');
-    let totalFocusSecondsToday = parseInt(localStorage.getItem('st_focus_sec_today') || '0');
-    let ambientGainNode = null;
-    let currentAmbientVolume = 0.2;
-
-    function setQuickFocusTag(tag) {
-      const input = document.getElementById('inputFocusGoal');
-      if (input) { input.value = tag; playHapticPop(540, 'sine', 0.05); }
-    }
-
-    function applyCustomHmsInput() {
-      const m = parseInt(document.getElementById('inputCustomMinutes').value) || 0;
-      const s = parseInt(document.getElementById('inputCustomSeconds').value) || 0;
-      const totalMs = (m * 60 + s) * 1000;
-      if (totalMs <= 0) {
-        showInAppToast('Set at least 1 second.', '⚠️');
-        return;
-      }
-      if (timerRunning) toggleTimerPlay();
-      timerMode = 'custom';
-      timerTotalMs = totalMs;
-      timerMsLeft = totalMs;
-      updateTimerDisplay();
-      document.getElementById('timerSubjectTag').textContent = `Custom (${m}m ${s}s)`;
-      playHapticPop(600, 'sine', 0.06);
-    }
-
-    function renderPomodoroOrbs() {
-      const metricPomos = document.getElementById('metricCompletedPomos');
-      const metricFocusTime = document.getElementById('metricFocusDeskTime');
-      if (metricPomos) metricPomos.textContent = completedPomodorosToday;
-      const totalMinutes = Math.round(totalFocusSecondsToday / 60);
-      if (metricFocusTime) metricFocusTime.textContent = `${totalMinutes}m`;
-    }
-
-    function setTimerPreset(minutes, mode) {
-      if (timerRunning) toggleTimerPlay();
-      timerMode = mode;
-      timerTotalMs = minutes * 60 * 1000;
-      timerMsLeft = timerTotalMs;
-      document.getElementById('inputCustomMinutes').value = minutes;
-      document.getElementById('inputCustomSeconds').value = 0;
-      updateTimerDisplay();
-
-      const tag = document.getElementById('timerSubjectTag');
-      if (tag) tag.textContent = `${minutes}m Focus Session`;
-
-      ['Pomo', 'Ultradian', 'Marathon', 'Short', 'Long', 'Stopwatch'].forEach(m => {
-        const btn = document.getElementById(`btn${m}Mode`);
-        if (!btn) return;
-        if (m.toLowerCase().includes(mode.toLowerCase())) {
-          btn.className = "flex-1 py-1.5 rounded-xl bg-sky-500 text-white font-black whitespace-nowrap px-2";
-        } else {
-          btn.className = "flex-1 py-1.5 rounded-xl text-[var(--st-text-muted)] whitespace-nowrap px-2";
-        }
-      });
-      playHapticPop(480, 'sine', 0.05);
-    }
-
-    function setStopwatchMode() {
-      if (timerRunning) toggleTimerPlay();
-      timerMode = 'stopwatch';
-      stopwatchMs = 0;
-      updateTimerDisplay();
-      document.getElementById('timerSubjectTag').textContent = 'Free Stopwatch';
-      playHapticPop(480, 'sine', 0.05);
-    }
-
-    function toggleTimerPlay() {
-      timerRunning = !timerRunning;
-      const icon = document.getElementById('timerPlayIcon');
-      const txt = document.getElementById('timerPlayText');
-
-      if (timerRunning) {
-        if (icon) icon.textContent = '⏸';
-        if (txt) txt.textContent = 'Pause';
-        playHapticPop(600, 'sine', 0.08);
-
-        lastTickTime = performance.now();
-        let secondAccumulator = 0;
-
-        timerInterval = setInterval(() => {
-          const now = performance.now();
-          const delta = now - lastTickTime;
-          lastTickTime = now;
-
-          secondAccumulator += delta;
-          if (secondAccumulator >= 1000) {
-            const passedSecs = Math.floor(secondAccumulator / 1000);
-            totalFocusSecondsToday += passedSecs;
-            secondAccumulator %= 1000;
-            localStorage.setItem('st_focus_sec_today', totalFocusSecondsToday);
-            renderPomodoroOrbs();
-          }
-
-          if (timerMode === 'stopwatch') {
-            stopwatchMs += delta;
-            updateTimerDisplay();
-          } else {
-            if (timerMsLeft > delta) {
-              timerMsLeft -= delta;
-              updateTimerDisplay();
-            } else {
-              timerMsLeft = 0;
-              clearInterval(timerInterval);
-              timerRunning = false;
-              if (icon) icon.textContent = '▶';
-              if (txt) txt.textContent = 'Start Session';
-              completedPomodorosToday++;
-              localStorage.setItem('st_pomos_today', completedPomodorosToday);
-              renderPomodoroOrbs();
-              updateTimerDisplay();
-              playHapticPop(850, 'sine', 0.35);
-              if (typeof confetti === 'function') confetti({ particleCount: 75, spread: 70 });
-              showInAppToast('🎯 Great work! Deep session completed!', '🏆');
-            }
-          }
-        }, 30);
-      } else {
-        clearInterval(timerInterval);
-        if (icon) icon.textContent = '▶';
-        if (txt) txt.textContent = 'Resume';
-        playHapticPop(420, 'sine', 0.06);
-        updateTimerDisplay();
-      }
-    }
-
-    function resetTimer() {
-      if (timerRunning) toggleTimerPlay();
-      if (timerMode === 'stopwatch') stopwatchMs = 0;
-      else timerMsLeft = timerTotalMs;
-      updateTimerDisplay();
-      playHapticPop(360, 'sine', 0.06);
-    }
-
-    function updateTimerDisplay() {
-      const mDisplay = document.getElementById('timerMinsDisplay');
-      const sDisplay = document.getElementById('timerSecsDisplay');
-      const msDisplay = document.getElementById('timerMsDisplay');
-      const circle = document.getElementById('timerProgressCircle');
-      const progressLabel = document.getElementById('sessionProgressPct');
-      const endLabel = document.getElementById('sessionEndTimeDisplay');
-
-      const totalMs = timerMode === 'stopwatch' ? stopwatchMs : timerMsLeft;
-      const totalSec = Math.floor(totalMs / 1000);
-      const mins = Math.floor(totalSec / 60);
-      const secs = totalSec % 60;
-      const nanoPulse = Math.floor((totalMs % 1000) / 10);
-
-      if (mDisplay) mDisplay.textContent = String(mins).padStart(2, '0');
-      if (sDisplay) sDisplay.textContent = String(secs).padStart(2, '0');
-      if (msDisplay) msDisplay.textContent = String(nanoPulse).padStart(2, '0');
-
-      if (endLabel) {
-        if (timerMode === 'stopwatch') {
-          endLabel.textContent = 'Stopwatch Running';
-        } else {
-          const now = new Date();
-          now.setMilliseconds(now.getMilliseconds() + timerMsLeft);
-          const endHours = String(now.getHours() % 12 || 12).padStart(2, '0');
-          const endMins = String(now.getMinutes()).padStart(2, '0');
-          const ampm = now.getHours() >= 12 ? 'PM' : 'AM';
-          endLabel.textContent = `Finishes at ${endHours}:${endMins} ${ampm}`;
-        }
-      }
-
-      const circumference = 720;
-      if (timerMode === 'stopwatch') {
-        if (circle) circle.style.strokeDashoffset = '0';
-        if (progressLabel) progressLabel.textContent = `Running: ${mins}m ${secs}s`;
-      } else {
-        const ratio = timerTotalMs > 0 ? (timerMsLeft / timerTotalMs) : 1;
-        const offset = circumference * (1 - ratio);
-        if (circle) circle.style.strokeDashoffset = String(offset);
-        const percentDone = Math.round((1 - ratio) * 100);
-        if (progressLabel) progressLabel.textContent = `Progress: ${percentDone}%`;
-      }
-    }
-
-    function logSessionTimeToSubject() {
-      const select = document.getElementById('selectFocusSubjectLog');
-      const subjectId = select ? select.value : null;
-      if (!subjectId) {
-        showInAppToast('Please select a subject first.', '⚠️');
-        return;
-      }
-      const item = appState.items.find(x => x.id === subjectId);
-      if (!item) return;
-
-      const realToday = new Date().getDate();
-      if (!appState.checks[subjectId]) appState.checks[subjectId] = {};
-      appState.checks[subjectId][realToday] = true;
-
-      persistAppState();
-      renderAllComponents();
-      refreshMetricsAndCharts();
-      playHapticPop(700, 'sine', 0.15);
-      showInAppToast(`⏱️ Time logged to "${item.name}"!`, '🎯');
-    }
-
-    function toggleZenFocusMode() {
-      zenModeActive = !zenModeActive;
-      const header = document.querySelector('header');
-      const nav = document.querySelector('nav');
-      if (zenModeActive) {
-        if (header) header.classList.add('hidden');
-        if (nav) nav.classList.add('hidden');
-        switchTab('focus');
-        showInAppToast('🧘 Zen Focus Mode (Press Z to exit)', '🧘');
-      } else {
-        if (header) header.classList.remove('hidden');
-        if (nav) nav.classList.remove('hidden');
-      }
-    }
-
-    // ================= NEURO AMBIENT AUDIO =================
-    let activeAmbientSource = null;
-    let activeAmbientType = null;
-
-    function toggleAmbientSound(type) {
-      if (activeAmbientType === type) { stopAmbientSound(); return; }
-      stopAmbientSound();
-      activeAmbientType = type;
-
-      const ctx = getAudioContext();
-      const bufferSize = ctx.sampleRate * 2;
-      const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-      const output = noiseBuffer.getChannelData(0);
-
-      let lastOut = 0.0;
-      for (let i = 0; i < bufferSize; i++) {
-        const white = Math.random() * 2 - 1;
-        if (type === 'brownnoise') {
-          output[i] = (lastOut + (0.02 * white)) / 1.02;
-          lastOut = output[i];
-          output[i] *= 3.5;
-        } else {
-          output[i] = white;
-        }
-      }
-
-      const whiteNoise = ctx.createBufferSource();
-      whiteNoise.buffer = noiseBuffer;
-      whiteNoise.loop = true;
-
-      const filter = ctx.createBiquadFilter();
-      ambientGainNode = ctx.createGain();
-
-      if (type === 'rain') { filter.type = 'lowpass'; filter.frequency.value = 850; }
-      else if (type === 'brownnoise') { filter.type = 'lowpass'; filter.frequency.value = 320; }
-      else if (type === 'whitenoise') { filter.type = 'bandpass'; filter.frequency.value = 1200; }
-      else if (type === 'binaural') { filter.type = 'lowpass'; filter.frequency.value = 240; }
-      else if (type === 'alpha') { filter.type = 'bandpass'; filter.frequency.value = 100; }
-
-      ambientGainNode.gain.setValueAtTime(currentAmbientVolume, ctx.currentTime);
-      whiteNoise.connect(filter);
-      filter.connect(ambientGainNode);
-      ambientGainNode.connect(ctx.destination);
-      whiteNoise.start();
-
-      activeAmbientSource = whiteNoise;
-    }
-
-    function stopAmbientSound() {
-      if (activeAmbientSource) {
-        try { activeAmbientSource.stop(); } catch (e) {}
-        activeAmbientSource = null;
-      }
-      activeAmbientType = null;
-    }
-
     function checkDailyCompletionConfetti(day) {
       if (!appState || !appState.items || appState.items.length === 0) return;
       let allDone = true;
@@ -5678,198 +4616,6 @@
         if (!appState.checks[it.id] || !appState.checks[it.id][day]) allDone = false;
       });
       if (allDone && typeof confetti === 'function') confetti({ particleCount: 75, spread: 70 });
-    }
-
-    // ================= MOCK TESTS =================
-    function addNewMockEntry() {
-      const title = document.getElementById('inputMockTitle').value.trim() || 'Mock Test';
-      const score = parseFloat(document.getElementById('inputMockScore').value) || 0;
-      const total = parseFloat(document.getElementById('inputMockTotal').value) || 200;
-      const acc = parseFloat(document.getElementById('inputMockAccuracy').value) || 0;
-      const percentile = parseFloat(document.getElementById('inputMockPercentile').value) || 0;
-
-      const errSilly = parseInt(document.getElementById('inputErrSilly').value) || 0;
-      const errConcept = parseInt(document.getElementById('inputErrConcept').value) || 0;
-      const errTime = parseInt(document.getElementById('inputErrTime').value) || 0;
-      const errGuess = parseInt(document.getElementById('inputErrGuess').value) || 0;
-
-      let primaryCause = 'Balanced';
-      const maxErr = Math.max(errSilly, errConcept, errTime, errGuess);
-      if (maxErr > 0) {
-        if (maxErr === errSilly) primaryCause = 'Silly Mistake';
-        else if (maxErr === errConcept) primaryCause = 'Concept Gap';
-        else if (maxErr === errTime) primaryCause = 'Time Pressure';
-        else if (maxErr === errGuess) primaryCause = 'Guesswork';
-      }
-
-      if (!appState.mocks) appState.mocks = [];
-      appState.mocks.unshift({
-        id: 'mock_' + Date.now(),
-        date: new Date().toISOString().split('T')[0],
-        title, score, total, accuracy: acc, percentile,
-        primaryCause,
-        wrongCount: (errSilly + errConcept + errTime + errGuess)
-      });
-
-      persistAppState();
-      renderMocksSection();
-
-      document.getElementById('inputMockTitle').value = '';
-      document.getElementById('inputMockScore').value = '';
-      document.getElementById('inputMockAccuracy').value = '';
-      document.getElementById('inputMockPercentile').value = '';
-      document.getElementById('inputErrSilly').value = '';
-      document.getElementById('inputErrConcept').value = '';
-      document.getElementById('inputErrTime').value = '';
-      document.getElementById('inputErrGuess').value = '';
-
-      playHapticPop(650, 'sine', 0.12);
-      showInAppToast('📝 New mock test logged!');
-    }
-
-    function deleteMockEntry(mockId) {
-      if (!appState.mocks) return;
-      appState.mocks = appState.mocks.filter(m => m.id !== mockId);
-      persistAppState();
-      renderMocksSection();
-      playHapticPop(380, 'sine', 0.05);
-      showInAppToast('Mock test removed.', '🗑️');
-    }
-
-    function renderMocksSection() {
-      const tbody = document.getElementById('tableMocksBody');
-      const countBadge = document.getElementById('totalMocksCountBadge');
-      const negativeMarksEl = document.getElementById('metricNegativeMarksLost');
-      const rankDropEl = document.getElementById('metricEstimatedRankDrop');
-
-      if (!tbody) return;
-      const mocks = appState.mocks || [];
-      if (countBadge) countBadge.textContent = `${mocks.length} Tests`;
-
-      let totalWrong = 0;
-      mocks.forEach(m => { totalWrong += (m.wrongCount || 0); });
-
-      const marksLost = (totalWrong * 0.66).toFixed(1);
-      if (negativeMarksEl) negativeMarksEl.textContent = `-${marksLost} Marks`;
-      if (rankDropEl) {
-        const estShift = Math.round(totalWrong * 45);
-        rankDropEl.textContent = `~${estShift} Ranks`;
-      }
-
-      if (mocks.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td class="p-6 text-center st-subtle rounded-2xl border border-dashed border-[var(--st-border)] space-y-2">
-              <div class="w-12 h-12 rounded-2xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-2xl mx-auto shadow-sm">
-                📝
-              </div>
-              <div>
-                <p class="font-extrabold text-xs sm:text-sm text-[var(--st-text-head)]">No Mock Tests Recorded Yet</p>
-                <p class="text-[10px] text-[var(--st-text-muted)] max-w-xs mx-auto mt-0.5">Log your score, accuracy percentage, and negative mistakes above to visualize your trajectory curve.</p>
-              </div>
-            </td>
-          </tr>
-        `;
-      } else {
-        tbody.innerHTML = mocks.map(m => `
-          <tr class="border-b border-[var(--st-border)] hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors">
-            <td class="p-3 font-medium">
-              <span class="font-bold text-xs text-[var(--st-text-head)] block truncate">${m.title}</span>
-              <div class="flex items-center gap-1.5 mt-0.5 text-[9.5px] font-mono text-[var(--st-text-muted)]">
-                <span>📅 ${m.date}</span>
-                ${m.primaryCause && m.primaryCause !== 'Balanced' ? `<span class="text-rose-500 font-bold">• ⚠️ ${m.primaryCause}</span>` : ''}
-              </div>
-            </td>
-            <td class="p-3 text-center font-mono font-bold text-xs text-sky-600 dark:text-sky-400">
-              <span class="px-2 py-0.5 rounded-lg bg-sky-500/10 border border-sky-500/20">${m.score}/${m.total}</span>
-            </td>
-            <td class="p-3 text-center font-mono font-black text-xs text-emerald-500">
-              <span class="px-2 py-0.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20">${m.accuracy}%</span>
-            </td>
-            <td class="p-3 text-center">
-              <button onclick="deleteMockEntry('${m.id}')" class="w-7 h-7 rounded-xl st-subtle text-slate-400 hover:text-rose-500 hover:border-rose-500/30 active:scale-90 transition-all flex items-center justify-center text-xs" title="Remove Mock">✕</button>
-            </td>
-          </tr>
-        `).join('');
-      }
-
-      const chartCanvas = document.getElementById('chartMocksCanvas');
-      if (chartCanvas) {
-        const reversedMocks = [...mocks].reverse();
-        const hasData = reversedMocks.length > 0;
-        const labels = hasData ? reversedMocks.map((_, i) => `Test ${i + 1}`) : ['Mock 1', 'Mock 2', 'Mock 3', 'Mock 4', 'Mock 5'];
-        const scores = hasData ? reversedMocks.map(m => m.score) : [0, 0, 0, 0, 0];
-
-        if (chartMocks) chartMocks.destroy();
-        chartMocks = new Chart(chartCanvas.getContext('2d'), {
-          type: 'line',
-          data: {
-            labels: labels,
-            datasets: [{
-              label: hasData ? 'Score' : 'Awaiting Data',
-              data: scores,
-              borderColor: hasData ? '#0284c7' : (isDarkMode ? '#334155' : '#cbd5e1'),
-              borderDash: hasData ? [] : [5, 5],
-              backgroundColor: (context) => {
-                const ctx = context.chart.ctx;
-                const gradient = ctx.createLinearGradient(0, 0, 0, 190);
-                if (hasData) {
-                  gradient.addColorStop(0, 'rgba(2, 132, 199, 0.32)');
-                  gradient.addColorStop(1, 'rgba(2, 132, 199, 0.0)');
-                } else {
-                  gradient.addColorStop(0, isDarkMode ? 'rgba(51, 65, 85, 0.15)' : 'rgba(203, 213, 225, 0.2)');
-                  gradient.addColorStop(1, 'transparent');
-                }
-                return gradient;
-              },
-              fill: true,
-              tension: 0.38,
-              borderWidth: hasData ? 2.5 : 1.5,
-              pointBackgroundColor: hasData ? '#0284c7' : 'transparent',
-              pointBorderColor: hasData ? '#ffffff' : 'transparent',
-              pointBorderWidth: 1.5,
-              pointRadius: hasData ? 4.5 : 0,
-              pointHoverRadius: 6
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: { display: false },
-              tooltip: {
-                enabled: hasData,
-                backgroundColor: isDarkMode ? '#0f172a' : '#ffffff',
-                titleColor: isDarkMode ? '#f8fafc' : '#0f172a',
-                bodyColor: '#0284c7',
-                borderColor: isDarkMode ? '#334155' : '#e2e8f0',
-                borderWidth: 1,
-                padding: 10,
-                boxPadding: 4,
-                cornerRadius: 12
-              }
-            },
-            scales: {
-              y: {
-                beginAtZero: true,
-                suggestedMax: hasData ? undefined : 200,
-                grid: { color: isDarkMode ? 'rgba(255, 255, 255, 0.04)' : 'rgba(0, 0, 0, 0.04)' },
-                ticks: {
-                  font: { family: '"JetBrains Mono", monospace', size: 9.5, weight: '700' },
-                  color: isDarkMode ? '#64748b' : '#94a3b8'
-                }
-              },
-              x: {
-                grid: { display: false },
-                ticks: {
-                  font: { family: '"JetBrains Mono", monospace', size: 9.5, weight: '700' },
-                  color: isDarkMode ? '#64748b' : '#94a3b8'
-                }
-              }
-            }
-          }
-        });
-      }
     }
 
     function exportUserDataJSON() {
@@ -5899,8 +4645,6 @@
             persistAppState();
             renderAllComponents();
             refreshMetricsAndCharts();
-            renderMocksSection();
-            populateFocusSubjectOptions();
             showInAppToast('📤 Data restored successfully!');
           }
         } catch (err) {
@@ -5921,8 +4665,6 @@
         persistAppState();
         renderAllComponents();
         refreshMetricsAndCharts();
-        renderMocksSection();
-        populateFocusSubjectOptions();
         playHapticPop(300, 'sine', 0.15);
         showInAppToast('Dashboard reset.');
       }
@@ -6779,23 +5521,6 @@
       playHapticPop(380, 'sine', 0.05);
     }
 
-    // ================= FOCUS DESK SUBJECT DROPDOWN POPULATOR =================
-    function populateFocusSubjectOptions() {
-      const select = document.getElementById('selectFocusSubjectLog');
-      if (!select) return;
-      select.innerHTML = '';
-      if (!appState || !appState.items || appState.items.length === 0) {
-        select.innerHTML = '<option value="">No subjects available</option>';
-        return;
-      }
-      appState.items.forEach(it => {
-        const opt = document.createElement('option');
-        opt.value = it.id;
-        opt.textContent = `${it.icon || '📖'} ${it.name}`;
-        select.appendChild(opt);
-      });
-    }
-
     // ================= MISSING ENGINE HELPERS (FIX FOR BOOT ERRORS) =================
     function startLiveDeviceClock() {
       function tick() {
@@ -6899,7 +5624,6 @@
       startExamCountdown();
       renderAllComponents();
       refreshMetricsAndCharts();
-      populateFocusSubjectOptions();
       playHapticPop(650, 'sine', 0.1);
       showInAppToast(`Welcome ${studentName}! Profile configured.`);
     }
@@ -6939,66 +5663,6 @@
       countdownInterval = setInterval(tick, 1000);
     }
 
-    function renderWarRoomView() {
-      const q1 = document.getElementById('quadrantQ1');
-      const q2 = document.getElementById('quadrantQ2');
-      const q3 = document.getElementById('quadrantQ3');
-      const q4 = document.getElementById('quadrantQ4');
-      const urgent = document.getElementById('warroomUrgentList');
-      const safe = document.getElementById('warroomSafeList');
-      const bar = document.getElementById('warroomReadinessProgressBar');
-
-      if (!q1) return;
-      q1.innerHTML = ''; if (q2) q2.innerHTML = ''; if (q3) q3.innerHTML = ''; if (q4) q4.innerHTML = '';
-      if (urgent) urgent.innerHTML = ''; if (safe) safe.innerHTML = '';
-
-      let totalWeighted = 0;
-      const items = appState.items || [];
-
-      items.forEach(it => {
-        const checks = appState.checks[it.id] || {};
-        const done = Object.values(checks).filter(Boolean).length;
-        const ratio = (done / (it.goal || 25));
-        totalWeighted += ratio;
-
-        const pill = `<div class="p-1.5 rounded-xl st-glass border border-[var(--st-border)] flex items-center justify-between shadow-sm">
-          <span class="truncate max-w-[100px] font-bold text-[10px] text-[var(--st-text-head)]">${it.icon || '📖'} ${it.name}</span>
-          <b class="font-mono text-[10px] text-sky-500 ml-1">${Math.round(ratio*100)}%</b>
-        </div>`;
-
-        if (ratio < 0.4) {
-          q1.innerHTML += pill;
-          if (urgent) urgent.innerHTML += `
-            <div class="p-2.5 rounded-xl st-subtle border border-rose-500/25 bg-rose-500/5 text-rose-500 font-bold flex items-center justify-between text-xs shadow-sm">
-              <span class="truncate flex items-center gap-1.5 font-extrabold text-[var(--st-text-head)]">${it.icon || '📖'} ${it.name}</span>
-              <span class="font-mono font-black text-rose-500 px-2 py-0.5 rounded-md bg-rose-500/10 border border-rose-500/20">${Math.round(ratio*100)}%</span>
-            </div>`;
-        } else if (ratio >= 0.7) {
-          if (q2) q2.innerHTML += pill;
-          if (safe) safe.innerHTML += `
-            <div class="p-2.5 rounded-xl st-subtle border border-emerald-500/25 bg-emerald-500/5 text-emerald-500 font-bold flex items-center justify-between text-xs shadow-sm">
-              <span class="truncate flex items-center gap-1.5 font-extrabold text-[var(--st-text-head)]">${it.icon || '📖'} ${it.name}</span>
-              <span class="font-mono font-black text-emerald-500 px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20">${Math.round(ratio*100)}%</span>
-            </div>`;
-        } else if (ratio < 0.5) {
-          if (q3) q3.innerHTML += pill;
-        } else {
-          if (q4) q4.innerHTML += pill;
-        }
-      });
-
-      if (urgent && urgent.innerHTML === '') {
-        urgent.innerHTML = '<div class="p-2 text-center text-[10px] text-[var(--st-text-muted)] font-mono">No critical subjects lagging behind. Great pace! 🎯</div>';
-      }
-      if (safe && safe.innerHTML === '') {
-        safe.innerHTML = '<div class="p-2 text-center text-[10px] text-[var(--st-text-muted)] font-mono">Keep progressing daily to push subjects to 70%+ mastery. 🚀</div>';
-      }
-
-      const avg = items.length ? Math.min(100, Math.round((totalWeighted / items.length) * 100)) : 0;
-      safeText('warroomReadinessScore', `${avg}% Ready`);
-      if (bar) bar.style.width = `${avg}%`;
-    }
-
     function generatePrintReport() {
       const tableBody = document.getElementById('printTableBody');
       const totalDays = getTotalPlanDays();
@@ -7028,6 +5692,1495 @@
       }
       window.print();
     }
+  </script>
+
+  <!-- ISOLATED ADD-ON MODULE: EXAM SUBJECT & TOPIC TRACKER + INTEGRATED STUDY TIMETABLE -->
+  <script>
+    (function () {
+      'use strict';
+
+      if (window.ExamSyllabusModule && window.ExamSyllabusModule.__v2Enhanced) return;
+
+      const STORAGE_KEY = 'neokhata_exam_syllabus_tracker_v2';
+      const LEGACY_STORAGE_KEY = 'neokhata_exam_syllabus_tracker_v1';
+      const DAYS_ORDER = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+      const defaultState = {
+        subjects: [
+          {
+            id: 'sub_default_1',
+            examTag: 'UPSC / State PCS',
+            name: 'Indian Polity & Constitution',
+            priority: 'High',
+            targetDate: new Date(Date.now() + 21 * 86400000).toISOString().split('T')[0],
+            topics: [
+              { id: 'top_101', title: 'Historical Background & Making of Constitution', estMinutes: 60, priority: 'High', targetDate: new Date().toISOString().split('T')[0], notes: 'Focus on Regulating Act 1773 & 1935 Act', pyqDone: true, status: 'done', done: true, completedAt: new Date().toISOString() },
+              { id: 'top_102', title: 'Preamble & Salient Features', estMinutes: 45, priority: 'High', targetDate: new Date().toISOString().split('T')[0], notes: '42nd Amendment keywords + Kesavananda Bharati', pyqDone: false, status: 'revise', done: false, completedAt: null },
+              { id: 'top_103', title: 'Fundamental Rights (Articles 12-35)', estMinutes: 90, priority: 'High', targetDate: new Date(Date.now() + 86400000).toISOString().split('T')[0], notes: 'Writs (Art 32) & Exceptions', pyqDone: false, status: 'pending', done: false, completedAt: null }
+            ]
+          },
+          {
+            id: 'sub_default_2',
+            examTag: 'SSC / Banking',
+            name: 'Quantitative Aptitude',
+            priority: 'High',
+            targetDate: new Date(Date.now() + 30 * 86400000).toISOString().split('T')[0],
+            topics: [
+              { id: 'top_201', title: 'Percentage & Ratio Proportion', estMinutes: 75, priority: 'High', targetDate: new Date().toISOString().split('T')[0], notes: 'Fraction-to-percentage table speed drills', pyqDone: true, status: 'done', done: true, completedAt: new Date().toISOString() },
+              { id: 'top_202', title: 'Profit, Loss & Discount', estMinutes: 60, priority: 'Medium', targetDate: new Date(Date.now() + 2 * 86400000).toISOString().split('T')[0], notes: 'Successive discount & dishonest dealer traps', pyqDone: false, status: 'pending', done: false, completedAt: null }
+            ]
+          }
+        ],
+        timetable: [
+          {
+            id: 'tt_1',
+            day: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date().getDay()],
+            dateStr: new Date().toISOString().split('T')[0],
+            timeSlot: '06:30 AM - 08:00 AM',
+            subjectId: 'sub_default_1',
+            topicId: 'top_102',
+            note: 'Morning Deep Revision + Short Notes',
+            done: false,
+            rescheduledCount: 0
+          },
+          {
+            id: 'tt_2',
+            day: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date().getDay()],
+            dateStr: new Date().toISOString().split('T')[0],
+            timeSlot: '05:00 PM - 06:30 PM',
+            subjectId: 'sub_default_2',
+            topicId: 'top_202',
+            note: 'Solve 30 Timed PYQs',
+            done: false,
+            rescheduledCount: 0
+          }
+        ],
+        sessionLogs: []
+      };
+
+      function normalizeTopic(top) {
+        const status = top.status || (top.done ? 'done' : 'pending');
+        return {
+          id: top.id || ('top_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5)),
+          title: top.title || 'Untitled Topic',
+          estMinutes: Math.max(5, Number(top.estMinutes) || 45),
+          priority: ['High', 'Medium', 'Low'].includes(top.priority) ? top.priority : (top.priority === 'Critical' ? 'High' : 'Medium'),
+          targetDate: top.targetDate || '',
+          notes: top.notes || '',
+          pyqDone: !!top.pyqDone,
+          status: status,
+          done: status === 'done',
+          completedAt: top.completedAt || null
+        };
+      }
+
+      function normalizeState(rawObj) {
+        const base = rawObj && Array.isArray(rawObj.subjects) ? rawObj : JSON.parse(JSON.stringify(defaultState));
+        base.subjects = base.subjects.map(sub => ({
+          id: sub.id || ('sub_' + Date.now()),
+          examTag: sub.examTag || '',
+          name: sub.name || 'Subject',
+          priority: ['High', 'Medium', 'Low'].includes(sub.priority) ? sub.priority : (sub.priority === 'Critical' ? 'High' : 'Medium'),
+          targetDate: sub.targetDate || '',
+          topics: Array.isArray(sub.topics) ? sub.topics.map(normalizeTopic) : []
+        }));
+        base.timetable = Array.isArray(base.timetable) ? base.timetable.map(tt => ({
+          id: tt.id || ('tt_' + Date.now()),
+          day: DAYS_ORDER.includes(tt.day) ? tt.day : 'Mon',
+          dateStr: tt.dateStr || '',
+          timeSlot: tt.timeSlot || '07:00 AM - 08:00 AM',
+          subjectId: tt.subjectId || '',
+          topicId: tt.topicId || '',
+          note: tt.note || '',
+          done: !!tt.done,
+          rescheduledCount: Number(tt.rescheduledCount) || 0
+        })) : [];
+        base.sessionLogs = Array.isArray(base.sessionLogs) ? base.sessionLogs : [];
+        return base;
+      }
+
+      function loadState() {
+        try {
+          const rawV2 = localStorage.getItem(STORAGE_KEY);
+          if (rawV2) {
+            return normalizeState(JSON.parse(rawV2));
+          }
+          const rawV1 = localStorage.getItem(LEGACY_STORAGE_KEY);
+          if (rawV1) {
+            return normalizeState(JSON.parse(rawV1));
+          }
+        } catch (e) {}
+        return normalizeState(null);
+      }
+
+      let state = loadState();
+      let uiState = {
+        subView: 'topics', // 'topics' | 'timetable' | 'logs'
+        topicFilter: 'all', // 'all' | 'done' | 'pending' | 'revise'
+        selectedSubjectFilter: 'all',
+        timetableDayFilter: 'Today',
+        editingSubjectId: null,
+        editingTopicInfo: null
+      };
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+        syncToFirebaseSafe();
+      }
+
+      function syncToFirebaseSafe() {
+        try {
+          if (typeof firebase !== 'undefined' && firebase.auth && firebase.database) {
+            const user = firebase.auth().currentUser;
+            if (user && user.uid) {
+              firebase.database().ref(`users/${user.uid}/examSyllabusTracker`).set(state).catch(() => {});
+            }
+          }
+        } catch (e) {}
+      }
+
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function notify(msg, icon) {
+        try {
+          if (typeof showInAppToast === 'function') {
+            showInAppToast(msg, icon || '🎓');
+          }
+        } catch (e) {}
+      }
+
+      function playSound(freq) {
+        try {
+          if (typeof playHapticPop === 'function') {
+            playHapticPop(freq || 560, 'sine', 0.06);
+          }
+        } catch (e) {}
+      }
+
+      function getDaysRemaining(dateStr) {
+        if (!dateStr) return null;
+        try {
+          const today = new Date();
+          today.setHours(0, 0, 0, 0);
+          const target = new Date(dateStr + 'T00:00:00');
+          if (isNaN(target.getTime())) return null;
+          const diffDays = Math.ceil((target.getTime() - today.getTime()) / 86400000);
+          return diffDays;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function computeStudyStreak() {
+        try {
+          const activeDates = new Set();
+          (state.sessionLogs || []).forEach(log => {
+            if (log.date) {
+              const d = new Date(log.date);
+              if (!isNaN(d.getTime())) {
+                activeDates.add(d.toISOString().split('T')[0]);
+              }
+            }
+          });
+          (state.subjects || []).forEach(sub => {
+            (sub.topics || []).forEach(top => {
+              if (top.done && top.completedAt) {
+                const d = new Date(top.completedAt);
+                if (!isNaN(d.getTime())) {
+                  activeDates.add(d.toISOString().split('T')[0]);
+                }
+              }
+            });
+          });
+
+          if (activeDates.size === 0) return 0;
+          let streak = 0;
+          const cursor = new Date();
+          cursor.setHours(0, 0, 0, 0);
+
+          const todayIso = cursor.toISOString().split('T')[0];
+          if (!activeDates.has(todayIso)) {
+            cursor.setDate(cursor.getDate() - 1);
+          }
+
+          while (activeDates.has(cursor.toISOString().split('T')[0])) {
+            streak++;
+            cursor.setDate(cursor.getDate() - 1);
+          }
+          return streak;
+        } catch (e) {
+          return 0;
+        }
+      }
+
+      function getOverallMetrics() {
+        let totalTopics = 0;
+        let doneTopics = 0;
+        let reviseTopics = 0;
+        let pendingTopics = 0;
+        let totalMinutes = 0;
+        let doneMinutes = 0;
+        let remainingMinutes = 0;
+        let pyqCompletedCount = 0;
+        let nearestTargetDate = '';
+
+        (state.subjects || []).forEach(sub => {
+          if (sub.targetDate && (!nearestTargetDate || sub.targetDate < nearestTargetDate)) {
+            nearestTargetDate = sub.targetDate;
+          }
+          (sub.topics || []).forEach(top => {
+            totalTopics++;
+            const mins = Number(top.estMinutes) || 0;
+            totalMinutes += mins;
+            if (top.pyqDone) pyqCompletedCount++;
+
+            if (top.status === 'done' || top.done) {
+              doneTopics++;
+              doneMinutes += mins;
+            } else if (top.status === 'revise') {
+              reviseTopics++;
+              remainingMinutes += mins;
+            } else {
+              pendingTopics++;
+              remainingMinutes += mins;
+            }
+          });
+        });
+
+        const pct = totalTopics > 0 ? Math.round((doneTopics / totalTopics) * 100) : 0;
+        const daysLeft = getDaysRemaining(nearestTargetDate);
+        const safeDays = daysLeft !== null ? Math.max(1, daysLeft) : null;
+        const unfinishedCount = pendingTopics + reviseTopics;
+        const dailyTopicsPace = safeDays !== null ? (unfinishedCount / safeDays).toFixed(1) : null;
+        const dailyMinsPace = safeDays !== null ? Math.ceil(remainingMinutes / safeDays) : null;
+
+        return {
+          totalTopics,
+          doneTopics,
+          reviseTopics,
+          pendingTopics,
+          pct,
+          totalHours: (totalMinutes / 60).toFixed(1),
+          doneHours: (doneMinutes / 60).toFixed(1),
+          remainingMinutes,
+          pyqCompletedCount,
+          streakDays: computeStudyStreak(),
+          nearestTargetDate,
+          daysLeft,
+          dailyTopicsPace,
+          dailyMinsPace
+        };
+      }
+
+      function activateTab() {
+        try {
+          const allTabs = ['matrix', 'spacedhub', 'focus', 'mocks', 'feynman', 'warroom', 'analytics'];
+          allTabs.forEach(t => {
+            const el = document.getElementById(`tabContent${t.charAt(0).toUpperCase() + t.slice(1)}`);
+            const btn = document.getElementById(`navBtn_${t}`);
+            if (el) el.classList.add('hidden');
+            if (btn) {
+              btn.className = "min-h-[44px] py-2 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] text-[11px] font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition-all active:scale-95";
+            }
+          });
+
+          const targetSection = document.getElementById('tabContentExamtracker');
+          const targetBtn = document.getElementById('navBtn_examtracker');
+          if (targetSection) targetSection.classList.remove('hidden');
+          if (targetBtn) {
+            targetBtn.className = "min-h-[44px] py-2 px-1 rounded-2xl text-white bg-gradient-to-r from-sky-500 to-blue-600 font-extrabold text-[11px] flex flex-col sm:flex-row items-center justify-center gap-1 shadow-md shadow-sky-500/25 transition-all active:scale-95";
+          }
+          playSound(540);
+          render();
+        } catch (e) {}
+      }
+
+      function wrapGlobalSwitchTab() {
+        if (typeof window.switchTab === 'function' && !window.switchTab.__examTrackerWrapped) {
+          const origSwitchTab = window.switchTab;
+          window.switchTab = function (tabId) {
+            const sec = document.getElementById('tabContentExamtracker');
+            const btn = document.getElementById('navBtn_examtracker');
+            if (sec) sec.classList.add('hidden');
+            if (btn) {
+              btn.className = "min-h-[44px] py-2 px-1 rounded-2xl text-[var(--st-text-muted)] hover:text-[var(--st-text-head)] text-[11px] font-bold flex flex-col sm:flex-row items-center justify-center gap-1 transition-all active:scale-95";
+            }
+            return origSwitchTab.apply(this, arguments);
+          };
+          window.switchTab.__examTrackerWrapped = true;
+        }
+      }
+
+      function setSubView(view) {
+        uiState.subView = view;
+        playSound(500);
+        render();
+      }
+
+      function setTopicFilter(filter) {
+        uiState.topicFilter = filter;
+        playSound(480);
+        render();
+      }
+
+      function setSubjectFilter(subId) {
+        uiState.selectedSubjectFilter = subId;
+        render();
+      }
+
+      function setTimetableDayFilter(dayFilter) {
+        uiState.timetableDayFilter = dayFilter;
+        playSound(480);
+        render();
+      }
+
+      // ================= SUBJECT CRUD =================
+      function saveSubjectForm() {
+        try {
+          const nameEl = document.getElementById('esm_subName');
+          const examEl = document.getElementById('esm_subExamTag');
+          const prioEl = document.getElementById('esm_subPriority');
+          const dateEl = document.getElementById('esm_subTargetDate');
+
+          const name = nameEl ? nameEl.value.trim() : '';
+          if (!name) {
+            notify('Please enter a subject name.', '⚠️');
+            return;
+          }
+          const examTag = examEl ? examEl.value.trim() : '';
+          const priority = prioEl ? prioEl.value : 'High';
+          const targetDate = dateEl ? dateEl.value : '';
+
+          if (uiState.editingSubjectId) {
+            const sub = state.subjects.find(s => s.id === uiState.editingSubjectId);
+            if (sub) {
+              sub.name = name;
+              sub.examTag = examTag;
+              sub.priority = priority;
+              sub.targetDate = targetDate;
+            }
+            uiState.editingSubjectId = null;
+            notify('Subject updated successfully!', '✅');
+          } else {
+            const newId = 'sub_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+            state.subjects.unshift({
+              id: newId,
+              examTag,
+              name,
+              priority,
+              targetDate,
+              topics: []
+            });
+            notify(`Added subject "${name}"!`, '🎓');
+          }
+
+          saveState();
+          playSound(660);
+          render();
+        } catch (e) {}
+      }
+
+      function startEditSubject(subId) {
+        uiState.editingSubjectId = subId;
+        render();
+        setTimeout(() => {
+          const el = document.getElementById('esm_subName');
+          if (el) el.focus();
+        }, 50);
+      }
+
+      function cancelEditSubject() {
+        uiState.editingSubjectId = null;
+        render();
+      }
+
+      function deleteSubject(subId) {
+        state.subjects = state.subjects.filter(s => s.id !== subId);
+        state.timetable = state.timetable.filter(t => t.subjectId !== subId);
+        if (uiState.selectedSubjectFilter === subId) uiState.selectedSubjectFilter = 'all';
+        if (uiState.editingSubjectId === subId) uiState.editingSubjectId = null;
+        saveState();
+        playSound(360);
+        notify('Subject removed.', '🗑️');
+        render();
+      }
+
+      // ================= TOPIC CRUD, STATUS & PYQ FLAG =================
+      function addTopicToSubject(subId) {
+        try {
+          const titleEl = document.getElementById(`esm_newTopicTitle_${subId}`);
+          const minsEl = document.getElementById(`esm_newTopicMins_${subId}`);
+          const prioEl = document.getElementById(`esm_newTopicPrio_${subId}`);
+          const dateEl = document.getElementById(`esm_newTopicDate_${subId}`);
+          const notesEl = document.getElementById(`esm_newTopicNotes_${subId}`);
+          const pyqEl = document.getElementById(`esm_newTopicPyq_${subId}`);
+
+          const title = titleEl ? titleEl.value.trim() : '';
+          if (!title) {
+            notify('Please enter a topic title.', '⚠️');
+            return;
+          }
+
+          const sub = state.subjects.find(s => s.id === subId);
+          if (!sub) return;
+          if (!Array.isArray(sub.topics)) sub.topics = [];
+
+          sub.topics.push({
+            id: 'top_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            title,
+            estMinutes: Math.max(5, parseInt(minsEl ? minsEl.value : '45', 10) || 45),
+            priority: prioEl ? prioEl.value : 'High',
+            targetDate: dateEl ? dateEl.value : '',
+            notes: notesEl ? notesEl.value.trim() : '',
+            pyqDone: !!(pyqEl && pyqEl.checked),
+            status: 'pending',
+            done: false,
+            completedAt: null
+          });
+
+          saveState();
+          playSound(620);
+          notify('Topic added!', '📌');
+          render();
+        } catch (e) {}
+      }
+
+      function startEditTopic(subId, topicId) {
+        uiState.editingTopicInfo = { subjectId: subId, topicId };
+        render();
+      }
+
+      function cancelEditTopic() {
+        uiState.editingTopicInfo = null;
+        render();
+      }
+
+      function saveEditedTopic(subId, topicId) {
+        try {
+          const sub = state.subjects.find(s => s.id === subId);
+          if (!sub) return;
+          const top = (sub.topics || []).find(t => t.id === topicId);
+          if (!top) return;
+
+          const titleEl = document.getElementById(`esm_editTopTitle_${topicId}`);
+          const minsEl = document.getElementById(`esm_editTopMins_${topicId}`);
+          const prioEl = document.getElementById(`esm_editTopPrio_${topicId}`);
+          const dateEl = document.getElementById(`esm_editTopDate_${topicId}`);
+          const notesEl = document.getElementById(`esm_editTopNotes_${topicId}`);
+          const pyqEl = document.getElementById(`esm_editTopPyq_${topicId}`);
+
+          const newTitle = titleEl ? titleEl.value.trim() : '';
+          if (!newTitle) {
+            notify('Topic title cannot be empty.', '⚠️');
+            return;
+          }
+
+          top.title = newTitle;
+          top.estMinutes = Math.max(5, parseInt(minsEl ? minsEl.value : '45', 10) || 45);
+          top.priority = prioEl ? prioEl.value : top.priority;
+          top.targetDate = dateEl ? dateEl.value : top.targetDate;
+          top.notes = notesEl ? notesEl.value.trim() : '';
+          top.pyqDone = !!(pyqEl && pyqEl.checked);
+
+          uiState.editingTopicInfo = null;
+          saveState();
+          playSound(640);
+          notify('Topic updated!', '✅');
+          render();
+        } catch (e) {}
+      }
+
+      function deleteTopic(subId, topicId) {
+        const sub = state.subjects.find(s => s.id === subId);
+        if (!sub) return;
+        sub.topics = (sub.topics || []).filter(t => t.id !== topicId);
+        state.timetable = state.timetable.filter(tt => tt.topicId !== topicId);
+        if (uiState.editingTopicInfo && uiState.editingTopicInfo.topicId === topicId) {
+          uiState.editingTopicInfo = null;
+        }
+        saveState();
+        playSound(360);
+        notify('Topic deleted.', '🗑️');
+        render();
+      }
+
+      function setTopicStatus(subId, topicId, nextStatus) {
+        try {
+          const sub = state.subjects.find(s => s.id === subId);
+          if (!sub) return;
+          const top = (sub.topics || []).find(t => t.id === topicId);
+          if (!top) return;
+
+          top.status = nextStatus;
+          top.done = nextStatus === 'done';
+          top.completedAt = top.done ? new Date().toISOString() : null;
+
+          state.timetable.forEach(tt => {
+            if (tt.topicId === topicId) {
+              tt.done = top.done;
+            }
+          });
+
+          if (nextStatus === 'done') {
+            state.sessionLogs.unshift({
+              id: 'log_' + Date.now(),
+              date: new Date().toISOString(),
+              subjectName: sub.name,
+              examTag: sub.examTag || 'Exam',
+              topicTitle: top.title,
+              minutes: Number(top.estMinutes) || 30,
+              status: 'Read Done'
+            });
+            playSound(720);
+            notify(`✓ Marked Read Done: ${top.title}`, '✅');
+          } else if (nextStatus === 'revise') {
+            state.sessionLogs.unshift({
+              id: 'log_' + Date.now(),
+              date: new Date().toISOString(),
+              subjectName: sub.name,
+              examTag: sub.examTag || 'Exam',
+              topicTitle: top.title,
+              minutes: Number(top.estMinutes) || 30,
+              status: 'Marked Revise / Backlog'
+            });
+            playSound(560);
+            notify(`🔁 Marked for Revision / Backlog: ${top.title}`, '🔁');
+          } else {
+            playSound(420);
+            notify(`⏳ Marked Pending to Read: ${top.title}`, '⏳');
+          }
+
+          saveState();
+          render();
+        } catch (e) {}
+      }
+
+      function toggleTopicTick(subId, topicId) {
+        const sub = state.subjects.find(s => s.id === subId);
+        const top = sub ? (sub.topics || []).find(t => t.id === topicId) : null;
+        if (!top) return;
+        const nextStatus = top.status === 'done' ? 'pending' : 'done';
+        setTopicStatus(subId, topicId, nextStatus);
+      }
+
+      function toggleTopicPyq(subId, topicId) {
+        const sub = state.subjects.find(s => s.id === subId);
+        const top = sub ? (sub.topics || []).find(t => t.id === topicId) : null;
+        if (!top) return;
+        top.pyqDone = !top.pyqDone;
+        saveState();
+        playSound(top.pyqDone ? 650 : 440);
+        notify(top.pyqDone ? '📝 PYQ Practice marked Done!' : 'PYQ Practice unmarked.', '📝');
+        render();
+      }
+
+      // ================= TIMETABLE CRUD & MISSED-SLOT AUTO-RESCHEDULE =================
+      function addTimetableSlot() {
+        try {
+          const dayEl = document.getElementById('esm_ttDay');
+          const slotEl = document.getElementById('esm_ttSlot');
+          const subEl = document.getElementById('esm_ttSubject');
+          const topEl = document.getElementById('esm_ttTopic');
+          const noteEl = document.getElementById('esm_ttNote');
+
+          const day = dayEl ? dayEl.value : 'Mon';
+          const timeSlot = slotEl ? slotEl.value.trim() : '';
+          const subjectId = subEl ? subEl.value : '';
+          const topicId = topEl ? topEl.value : '';
+          const note = noteEl ? noteEl.value.trim() : '';
+
+          if (!timeSlot || !subjectId) {
+            notify('Select a subject and enter a time slot.', '⚠️');
+            return;
+          }
+
+          const todayDayName = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date().getDay()];
+          const dateStr = day === todayDayName ? new Date().toISOString().split('T')[0] : '';
+
+          state.timetable.unshift({
+            id: 'tt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+            day,
+            dateStr,
+            timeSlot,
+            subjectId,
+            topicId,
+            note,
+            done: false,
+            rescheduledCount: 0
+          });
+
+          saveState();
+          playSound(640);
+          notify('Study block scheduled!', '📅');
+          render();
+        } catch (e) {}
+      }
+
+      function onTimetableSubjectChange(subId) {
+        const topSelect = document.getElementById('esm_ttTopic');
+        if (!topSelect) return;
+        const sub = state.subjects.find(s => s.id === subId);
+        let opts = '<option value="">-- General Subject Study --</option>';
+        if (sub && Array.isArray(sub.topics)) {
+          sub.topics.forEach(t => {
+            const prefix = t.status === 'done' ? '✓ ' : (t.status === 'revise' ? '🔁 ' : '⏳ ');
+            opts += `<option value="${escapeHtml(t.id)}">${prefix}${escapeHtml(t.title)}</option>`;
+          });
+        }
+        topSelect.innerHTML = opts;
+      }
+
+      function toggleTimetableSlotDone(ttId) {
+        const slot = state.timetable.find(t => t.id === ttId);
+        if (!slot) return;
+        slot.done = !slot.done;
+
+        if (slot.topicId) {
+          const sub = state.subjects.find(s => s.id === slot.subjectId);
+          const top = sub ? (sub.topics || []).find(t => t.id === slot.topicId) : null;
+          if (top) {
+            top.status = slot.done ? 'done' : 'pending';
+            top.done = slot.done;
+            top.completedAt = slot.done ? new Date().toISOString() : null;
+          }
+          if (slot.done && sub) {
+            state.sessionLogs.unshift({
+              id: 'log_' + Date.now(),
+              date: new Date().toISOString(),
+              subjectName: sub.name,
+              examTag: sub.examTag || 'Exam',
+              topicTitle: top ? top.title : `${slot.timeSlot} Block`,
+              minutes: top ? (Number(top.estMinutes) || 45) : 60,
+              status: 'Timetable Completed'
+            });
+          }
+        } else if (slot.done) {
+          const sub = state.subjects.find(s => s.id === slot.subjectId);
+          state.sessionLogs.unshift({
+            id: 'log_' + Date.now(),
+            date: new Date().toISOString(),
+            subjectName: sub ? sub.name : 'Scheduled Block',
+            examTag: sub ? (sub.examTag || 'Exam') : 'Timetable',
+            topicTitle: `${slot.timeSlot}${slot.note ? ' • ' + slot.note : ''}`,
+            minutes: 60,
+            status: 'Timetable Completed'
+          });
+        }
+
+        saveState();
+        playSound(slot.done ? 700 : 420);
+        notify(slot.done ? 'Scheduled block completed!' : 'Marked block pending.', slot.done ? '✅' : '⏳');
+        render();
+      }
+
+      function rescheduleMissedSlot(ttId) {
+        try {
+          const slot = state.timetable.find(t => t.id === ttId);
+          if (!slot) return;
+          const prevDay = slot.day;
+          const curIdx = DAYS_ORDER.indexOf(prevDay);
+          const nextDay = DAYS_ORDER[(curIdx + 1) % DAYS_ORDER.length];
+
+          // Find next non-conflicting time slot on nextDay
+          const defaultSlots = [
+            '06:30 AM - 08:00 AM',
+            '09:00 AM - 10:30 AM',
+            '02:00 PM - 03:30 PM',
+            '05:00 PM - 06:30 PM',
+            '08:30 PM - 10:00 PM'
+          ];
+          const takenOnNext = new Set(
+            state.timetable.filter(t => t.day === nextDay && t.id !== ttId).map(t => t.timeSlot)
+          );
+          let assignedSlot = slot.timeSlot;
+          if (takenOnNext.has(assignedSlot)) {
+            const freeSlot = defaultSlots.find(s => !takenOnNext.has(s));
+            if (freeSlot) assignedSlot = freeSlot;
+          }
+
+          slot.day = nextDay;
+          slot.timeSlot = assignedSlot;
+          slot.done = false;
+          slot.rescheduledCount = (Number(slot.rescheduledCount) || 0) + 1;
+
+          const sub = state.subjects.find(s => s.id === slot.subjectId);
+          const top = sub && slot.topicId ? (sub.topics || []).find(t => t.id === slot.topicId) : null;
+
+          state.sessionLogs.unshift({
+            id: 'log_' + Date.now(),
+            date: new Date().toISOString(),
+            subjectName: sub ? sub.name : 'Study Slot',
+            examTag: 'Auto-Rescheduled',
+            topicTitle: `${top ? top.title : slot.timeSlot} (${prevDay} ➔ ${nextDay})`,
+            minutes: top ? (Number(top.estMinutes) || 45) : 60,
+            status: `Shifted to ${nextDay}`
+          });
+
+          saveState();
+          playSound(620);
+          notify(`↪ Shifted from ${prevDay} to ${nextDay} (${assignedSlot})!`, '🔄');
+          render();
+        } catch (e) {}
+      }
+
+      function bulkRescheduleTodayMissed() {
+        try {
+          const todayDayName = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date().getDay()];
+          const missedToday = state.timetable.filter(t => t.day === todayDayName && !t.done);
+          if (missedToday.length === 0) {
+            notify('No uncompleted slots today to reschedule!', '✨');
+            return;
+          }
+          const curIdx = DAYS_ORDER.indexOf(todayDayName);
+          const nextDay = DAYS_ORDER[(curIdx + 1) % DAYS_ORDER.length];
+
+          missedToday.forEach(slot => {
+            slot.day = nextDay;
+            slot.rescheduledCount = (Number(slot.rescheduledCount) || 0) + 1;
+          });
+
+          state.sessionLogs.unshift({
+            id: 'log_' + Date.now(),
+            date: new Date().toISOString(),
+            subjectName: 'Timetable Batch Shift',
+            examTag: 'Auto-Rescheduled',
+            topicTitle: `${missedToday.length} missed slot(s) shifted (${todayDayName} ➔ ${nextDay})`,
+            minutes: missedToday.length * 45,
+            status: `Moved to ${nextDay}`
+          });
+
+          saveState();
+          playSound(660);
+          notify(`🔄 Shifted ${missedToday.length} slot(s) to ${nextDay}!`, '📅');
+          render();
+        } catch (e) {}
+      }
+
+      function deleteTimetableSlot(ttId) {
+        state.timetable = state.timetable.filter(t => t.id !== ttId);
+        saveState();
+        playSound(360);
+        notify('Timetable slot removed.', '🗑️');
+        render();
+      }
+
+      // ================= RENDER ENGINE =================
+      function render() {
+        const root = document.getElementById('examSyllabusModuleRoot');
+        if (!root) return;
+
+        const metrics = getOverallMetrics();
+        const editingSub = uiState.editingSubjectId
+          ? state.subjects.find(s => s.id === uiState.editingSubjectId)
+          : null;
+
+        const todayDayName = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date().getDay()];
+        const todaysSlots = state.timetable.filter(t => t.day === todayDayName);
+        const todaysDoneCount = todaysSlots.filter(t => t.done).length;
+
+        let countdownBannerHtml = '';
+        if (metrics.daysLeft !== null) {
+          const badgeColor = metrics.daysLeft <= 7 ? 'text-rose-500 bg-rose-500/10 border-rose-500/25' : 'text-sky-600 dark:text-sky-400 bg-sky-500/10 border-sky-500/25';
+          const daysText = metrics.daysLeft > 0 ? `${metrics.daysLeft} Days Left` : (metrics.daysLeft === 0 ? 'Exam Today!' : 'Target Date Passed');
+          countdownBannerHtml = `
+            <div class="p-2.5 rounded-2xl st-subtle border border-sky-500/20 flex items-center justify-between gap-2 text-[10px] font-mono">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="px-2 py-0.5 rounded-lg font-black border ${badgeColor} flex-shrink-0">⏳ ${daysText}</span>
+                <span class="text-[var(--st-text-muted)] truncate">Next: ${escapeHtml(metrics.nearestTargetDate)}</span>
+              </div>
+              <span class="font-black text-indigo-600 dark:text-indigo-400 flex-shrink-0">
+                Pace: ${metrics.dailyTopicsPace} topics/d (${metrics.dailyMinsPace}m/d)
+              </span>
+            </div>
+          `;
+        }
+
+        let html = `
+          <!-- TOP HEADER & OVERALL READ/PENDING/REVISE PROGRESS CARD -->
+          <div class="relative overflow-hidden rounded-3xl st-glass border border-sky-500/25 p-4 sm:p-5 shadow-xl space-y-3.5 bg-gradient-to-br from-white/95 via-sky-50/30 to-indigo-50/20 dark:from-slate-900/95 dark:via-slate-900/90 dark:to-sky-950/25">
+            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--st-border)]">
+              <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-500 via-blue-600 to-indigo-600 flex items-center justify-center text-white text-lg font-black shadow-md shadow-sky-500/25 flex-shrink-0">
+                  🎓
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-[9px] font-black uppercase tracking-wider text-sky-600 dark:text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded-md font-mono border border-sky-500/20">
+                      Syllabus & Timetable OS
+                    </span>
+                    <span class="text-[9px] font-mono font-black text-amber-600 dark:text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded-md border border-amber-500/20">
+                      🔥 ${metrics.streakDays}d Streak
+                    </span>
+                  </div>
+                  <h2 class="font-display font-extrabold text-sm sm:text-base text-[var(--st-text-head)] truncate mt-0.5">
+                    Exam Subject & Topic Tracker
+                  </h2>
+                </div>
+              </div>
+              <span class="font-mono font-black text-xs text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-xl border border-emerald-500/25 flex-shrink-0">
+                ${metrics.pct}% Read
+              </span>
+            </div>
+
+            ${countdownBannerHtml}
+
+            <!-- Overall Progress Bar -->
+            <div class="space-y-1.5">
+              <div class="w-full bg-slate-200 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-sky-500 via-blue-600 to-emerald-500 rounded-full transition-all duration-500" style="width: ${metrics.pct}%"></div>
+              </div>
+              <div class="flex items-center justify-between text-[10px] font-mono text-[var(--st-text-muted)]">
+                <span>Effort: <b class="text-[var(--st-text-head)]">${metrics.doneHours}h</b> / ${metrics.totalHours}h • PYQs: <b class="text-indigo-500">${metrics.pyqCompletedCount}/${metrics.totalTopics}</b></span>
+                <span>Today: <b class="text-sky-500">${todaysDoneCount}/${todaysSlots.length}</b></span>
+              </div>
+            </div>
+
+            <!-- 4-Column Split: Total vs Read Done vs Revise/Backlog vs Pending -->
+            <div class="grid grid-cols-4 gap-1.5 text-center font-mono">
+              <div class="p-2 rounded-2xl st-subtle border border-[var(--st-border)]">
+                <span class="text-[8.5px] uppercase font-black text-[var(--st-text-muted)] block">Total</span>
+                <span class="text-base font-black text-[var(--st-text-head)]">${metrics.totalTopics}</span>
+              </div>
+              <div class="p-2 rounded-2xl st-subtle border border-emerald-500/30 bg-emerald-500/5">
+                <span class="text-[8.5px] uppercase font-black text-emerald-600 dark:text-emerald-400 block">✓ Done</span>
+                <span class="text-base font-black text-emerald-500">${metrics.doneTopics}</span>
+              </div>
+              <div class="p-2 rounded-2xl st-subtle border border-rose-500/30 bg-rose-500/5">
+                <span class="text-[8.5px] uppercase font-black text-rose-500 block">🔁 Revise</span>
+                <span class="text-base font-black text-rose-500">${metrics.reviseTopics}</span>
+              </div>
+              <div class="p-2 rounded-2xl st-subtle border border-amber-500/30 bg-amber-500/5">
+                <span class="text-[8.5px] uppercase font-black text-amber-600 dark:text-amber-400 block">⏳ Pending</span>
+                <span class="text-base font-black text-amber-500">${metrics.pendingTopics}</span>
+              </div>
+            </div>
+
+            <!-- Sub-navigation Switcher -->
+            <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl st-subtle border border-[var(--st-border)] text-xs font-bold">
+              <button type="button" onclick="window.ExamSyllabusModule.setSubView('topics')" class="py-2 px-2 rounded-xl text-[11px] transition-all ${uiState.subView === 'topics' ? 'bg-gradient-to-r from-sky-500 to-blue-600 text-white font-black shadow-sm' : 'text-[var(--st-text-muted)] hover:text-[var(--st-text-head)]'}">
+                📚 Subjects (${state.subjects.length})
+              </button>
+              <button type="button" onclick="window.ExamSyllabusModule.setSubView('timetable')" class="py-2 px-2 rounded-xl text-[11px] transition-all ${uiState.subView === 'timetable' ? 'bg-gradient-to-r from-sky-500 to-blue-600 text-white font-black shadow-sm' : 'text-[var(--st-text-muted)] hover:text-[var(--st-text-head)]'}">
+                🗓️ Timetable (${state.timetable.length})
+              </button>
+              <button type="button" onclick="window.ExamSyllabusModule.setSubView('logs')" class="py-2 px-2 rounded-xl text-[11px] transition-all ${uiState.subView === 'logs' ? 'bg-gradient-to-r from-sky-500 to-blue-600 text-white font-black shadow-sm' : 'text-[var(--st-text-muted)] hover:text-[var(--st-text-head)]'}">
+                📜 History (${state.sessionLogs.length})
+              </button>
+            </div>
+          </div>
+        `;
+
+        if (uiState.subView === 'topics') {
+          html += renderSubjectsAndTopicsView(editingSub);
+        } else if (uiState.subView === 'timetable') {
+          html += renderTimetableView(todayDayName);
+        } else {
+          html += renderHistoryLogsView();
+        }
+
+        root.innerHTML = html;
+      }
+
+      function renderSubjectsAndTopicsView(editingSub) {
+        const subFilterOptions = ['<option value="all">🌐 All Exam Subjects</option>']
+          .concat(state.subjects.map(s => `<option value="${escapeHtml(s.id)}" ${uiState.selectedSubjectFilter === s.id ? 'selected' : ''}>${escapeHtml(s.name)}</option>`))
+          .join('');
+
+        const visibleSubjects = uiState.selectedSubjectFilter === 'all'
+          ? state.subjects
+          : state.subjects.filter(s => s.id === uiState.selectedSubjectFilter);
+
+        let html = `
+          <!-- SUBJECT BUILDER CARD -->
+          <div class="st-glass p-4 rounded-3xl border border-[var(--st-border)] space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-black uppercase tracking-wider text-[var(--st-text-head)] flex items-center gap-1.5">
+                <span>➕</span> <span>${editingSub ? 'Edit Exam Subject' : 'Add Exam Subject'}</span>
+              </h3>
+              ${editingSub ? `<button type="button" onclick="window.ExamSyllabusModule.cancelEditSubject()" class="text-[10px] font-bold text-rose-500 hover:underline">Cancel Edit</button>` : ''}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <input type="text" id="esm_subName" value="${editingSub ? escapeHtml(editingSub.name) : ''}" placeholder="Subject Name (e.g., Modern History)" class="w-full px-3 py-2.5 rounded-xl st-subtle font-semibold text-[var(--st-text-head)] outline-none border border-[var(--st-border)] focus:border-sky-500">
+              <input type="text" id="esm_subExamTag" value="${editingSub ? escapeHtml(editingSub.examTag) : ''}" placeholder="Exam Name / Tag (optional, e.g., UPSC)" class="w-full px-3 py-2.5 rounded-xl st-subtle font-semibold text-[var(--st-text-head)] outline-none border border-[var(--st-border)] focus:border-sky-500">
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-xs">
+              <select id="esm_subPriority" class="px-2.5 py-2 rounded-xl st-subtle font-bold text-[var(--st-text-head)] outline-none border border-[var(--st-border)]">
+                <option value="High" ${!editingSub || editingSub.priority === 'High' ? 'selected' : ''}>🔥 High Weight</option>
+                <option value="Medium" ${editingSub && editingSub.priority === 'Medium' ? 'selected' : ''}>⚡ Medium</option>
+                <option value="Low" ${editingSub && editingSub.priority === 'Low' ? 'selected' : ''}>📘 Low</option>
+              </select>
+              <input type="date" id="esm_subTargetDate" value="${editingSub && editingSub.targetDate ? escapeHtml(editingSub.targetDate) : ''}" class="px-2.5 py-2 rounded-xl st-subtle font-mono font-bold text-[var(--st-text-head)] outline-none border border-[var(--st-border)]" title="Target Exam Date">
+              <button type="button" onclick="window.ExamSyllabusModule.saveSubjectForm()" class="py-2 px-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-black text-xs shadow-md active:scale-95 transition-all">
+                ${editingSub ? 'Update 💾' : 'Add Subject +'}
+              </button>
+            </div>
+          </div>
+
+          <!-- FILTER PILLS: ALL | READ DONE | REVISE / BACKLOG | PENDING -->
+          <div class="st-glass p-3 rounded-2xl border border-[var(--st-border)] space-y-2.5">
+            <div class="flex items-center gap-1 overflow-x-auto no-scrollbar text-[10.5px] font-bold">
+              <button type="button" onclick="window.ExamSyllabusModule.setTopicFilter('all')" class="flex-1 py-1.5 px-2 rounded-xl whitespace-nowrap transition-all ${uiState.topicFilter === 'all' ? 'bg-sky-500 text-white font-black shadow-sm' : 'st-subtle text-[var(--st-text-muted)]'}">
+                All
+              </button>
+              <button type="button" onclick="window.ExamSyllabusModule.setTopicFilter('done')" class="flex-1 py-1.5 px-2 rounded-xl whitespace-nowrap transition-all ${uiState.topicFilter === 'done' ? 'bg-emerald-500 text-white font-black shadow-sm' : 'st-subtle text-[var(--st-text-muted)]'}">
+                ✓ Read Done
+              </button>
+              <button type="button" onclick="window.ExamSyllabusModule.setTopicFilter('revise')" class="flex-1 py-1.5 px-2 rounded-xl whitespace-nowrap transition-all ${uiState.topicFilter === 'revise' ? 'bg-rose-500 text-white font-black shadow-sm' : 'st-subtle text-[var(--st-text-muted)]'}">
+                🔁 Revise / Backlog
+              </button>
+              <button type="button" onclick="window.ExamSyllabusModule.setTopicFilter('pending')" class="flex-1 py-1.5 px-2 rounded-xl whitespace-nowrap transition-all ${uiState.topicFilter === 'pending' ? 'bg-amber-500 text-white font-black shadow-sm' : 'st-subtle text-[var(--st-text-muted)]'}">
+                ⏳ Pending
+              </button>
+            </div>
+
+            <select onchange="window.ExamSyllabusModule.setSubjectFilter(this.value)" class="w-full px-3 py-2 rounded-xl st-subtle text-xs font-bold text-[var(--st-text-head)] outline-none border border-[var(--st-border)]">
+              ${subFilterOptions}
+            </select>
+          </div>
+        `;
+
+        if (visibleSubjects.length === 0) {
+          html += `
+            <div class="st-glass p-6 rounded-3xl text-center border border-dashed border-[var(--st-border)] space-y-1.5">
+              <span class="text-3xl block">📚</span>
+              <p class="text-xs font-bold text-[var(--st-text-head)]">No exam subjects yet</p>
+              <p class="text-[11px] text-[var(--st-text-muted)]">Add a subject above and start adding syllabus topics to track Read, Revise, and Pending status.</p>
+            </div>
+          `;
+          return html;
+        }
+
+        visibleSubjects.forEach(sub => {
+          const allTopics = sub.topics || [];
+          const doneCount = allTopics.filter(t => t.status === 'done' || t.done).length;
+          const totalCount = allTopics.length;
+          const subPct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+          const subDaysLeft = getDaysRemaining(sub.targetDate);
+          const remSubTopics = allTopics.filter(t => t.status !== 'done' && !t.done);
+          const remSubMins = remSubTopics.reduce((acc, t) => acc + (Number(t.estMinutes) || 0), 0);
+
+          const filteredTopics = allTopics.filter(t => {
+            if (uiState.topicFilter === 'done') return t.status === 'done' || !!t.done;
+            if (uiState.topicFilter === 'revise') return t.status === 'revise';
+            if (uiState.topicFilter === 'pending') return t.status === 'pending' && !t.done;
+            return true;
+          });
+
+          html += `
+            <div class="st-glass p-4 rounded-3xl border border-[var(--st-border)] space-y-3 shadow-sm">
+              <!-- Subject Card Header -->
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    ${sub.examTag ? `<span class="text-[9px] font-mono font-black uppercase px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">${escapeHtml(sub.examTag)}</span>` : ''}
+                    <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400">${escapeHtml(sub.priority || 'High')}</span>
+                    ${subDaysLeft !== null ? `<span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-md ${subDaysLeft <= 7 ? 'bg-rose-500/10 text-rose-500' : 'bg-sky-500/10 text-sky-500'}">⏳ ${subDaysLeft >= 0 ? subDaysLeft + 'd left' : 'Due'} • ${Math.ceil(remSubMins / Math.max(1, subDaysLeft))}m/d</span>` : ''}
+                  </div>
+                  <h4 class="font-display font-extrabold text-sm text-[var(--st-text-head)] mt-1 break-words">${escapeHtml(sub.name)}</h4>
+                </div>
+
+                <div class="flex items-center gap-1 flex-shrink-0">
+                  <span class="font-mono font-black text-xs text-sky-600 dark:text-sky-400 bg-sky-500/10 px-2 py-1 rounded-lg">${doneCount}/${totalCount} (${subPct}%)</span>
+                  <button type="button" onclick="window.ExamSyllabusModule.startEditSubject('${escapeHtml(sub.id)}')" class="w-7 h-7 rounded-xl st-subtle text-xs flex items-center justify-center text-sky-500" title="Edit Subject">✏️</button>
+                  <button type="button" onclick="window.ExamSyllabusModule.deleteSubject('${escapeHtml(sub.id)}')" class="w-7 h-7 rounded-xl st-subtle text-xs flex items-center justify-center text-rose-500" title="Delete Subject">🗑️</button>
+                </div>
+              </div>
+
+              <!-- Per-subject Progress Bar -->
+              <div class="w-full bg-slate-200 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-sky-500 to-emerald-500 rounded-full transition-all duration-500" style="width: ${subPct}%"></div>
+              </div>
+
+              <!-- Quick Add Topic Row under this Subject -->
+              <div class="p-2.5 rounded-2xl st-subtle border border-sky-500/20 space-y-2">
+                <div class="flex items-center gap-1.5">
+                  <input type="text" id="esm_newTopicTitle_${escapeHtml(sub.id)}" placeholder="Add syllabus topic under ${escapeHtml(sub.name)}..." class="w-full bg-transparent text-xs font-semibold text-[var(--st-text-head)] outline-none placeholder:text-[var(--st-text-muted)]" onkeydown="if(event.key==='Enter')window.ExamSyllabusModule.addTopicToSubject('${escapeHtml(sub.id)}')">
+                  <button type="button" onclick="window.ExamSyllabusModule.addTopicToSubject('${escapeHtml(sub.id)}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-black text-xs flex-shrink-0 active:scale-95">
+                    + Topic
+                  </button>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5 text-[10px] font-mono">
+                  <input type="number" id="esm_newTopicMins_${escapeHtml(sub.id)}" value="45" min="5" max="600" placeholder="Mins" class="px-2 py-1 rounded-lg st-glass text-center font-bold text-[var(--st-text-head)] outline-none" title="Estimated Study Time (Minutes)">
+                  <select id="esm_newTopicPrio_${escapeHtml(sub.id)}" class="px-1.5 py-1 rounded-lg st-glass font-bold text-[var(--st-text-head)] outline-none">
+                    <option value="High">🔥 High</option>
+                    <option value="Medium">⚡ Medium</option>
+                    <option value="Low">📘 Low</option>
+                  </select>
+                  <input type="date" id="esm_newTopicDate_${escapeHtml(sub.id)}" class="px-1.5 py-1 rounded-lg st-glass font-bold text-[var(--st-text-head)] outline-none" title="Target Date">
+                </div>
+                <div class="flex items-center justify-between gap-2 text-[10px]">
+                  <input type="text" id="esm_newTopicNotes_${escapeHtml(sub.id)}" placeholder="Quick note / key article / formula (optional)..." class="flex-1 px-2.5 py-1 rounded-lg st-glass text-[var(--st-text-head)] outline-none">
+                  <label class="flex items-center gap-1 font-mono font-bold text-indigo-500 cursor-pointer flex-shrink-0 px-2 py-1 rounded-lg st-glass">
+                    <input type="checkbox" id="esm_newTopicPyq_${escapeHtml(sub.id)}" class="accent-indigo-500">
+                    <span>PYQ Done</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Topic List with One-Tap Tick & Status Controls -->
+              <div class="space-y-2">
+                ${filteredTopics.length === 0 ? `
+                  <p class="text-[11px] text-center text-[var(--st-text-muted)] py-2">No topics match the selected filter.</p>
+                ` : filteredTopics.map(top => {
+                  const isEditingThis = uiState.editingTopicInfo && uiState.editingTopicInfo.topicId === top.id;
+                  if (isEditingThis) {
+                    return `
+                      <div class="p-3 rounded-2xl st-subtle border border-sky-500/40 space-y-2 text-xs">
+                        <input type="text" id="esm_editTopTitle_${escapeHtml(top.id)}" value="${escapeHtml(top.title)}" class="w-full px-2.5 py-1.5 rounded-xl st-glass font-bold text-[var(--st-text-head)] outline-none">
+                        <div class="grid grid-cols-3 gap-1.5 font-mono text-[10px]">
+                          <input type="number" id="esm_editTopMins_${escapeHtml(top.id)}" value="${Number(top.estMinutes) || 45}" min="5" class="px-2 py-1 rounded-lg st-glass text-center font-bold">
+                          <select id="esm_editTopPrio_${escapeHtml(top.id)}" class="px-1.5 py-1 rounded-lg st-glass font-bold">
+                            <option value="High" ${top.priority === 'High' ? 'selected' : ''}>🔥 High</option>
+                            <option value="Medium" ${top.priority === 'Medium' ? 'selected' : ''}>⚡ Medium</option>
+                            <option value="Low" ${top.priority === 'Low' ? 'selected' : ''}>📘 Low</option>
+                          </select>
+                          <input type="date" id="esm_editTopDate_${escapeHtml(top.id)}" value="${escapeHtml(top.targetDate || '')}" class="px-1.5 py-1 rounded-lg st-glass font-bold">
+                        </div>
+                        <div class="flex items-center justify-between gap-2 text-[10px]">
+                          <input type="text" id="esm_editTopNotes_${escapeHtml(top.id)}" value="${escapeHtml(top.notes || '')}" placeholder="Quick note..." class="flex-1 px-2.5 py-1 rounded-lg st-glass">
+                          <label class="flex items-center gap-1 font-mono font-bold text-indigo-500 cursor-pointer flex-shrink-0">
+                            <input type="checkbox" id="esm_editTopPyq_${escapeHtml(top.id)}" ${top.pyqDone ? 'checked' : ''} class="accent-indigo-500">
+                            <span>PYQ</span>
+                          </label>
+                        </div>
+                        <div class="flex justify-end gap-1.5">
+                          <button type="button" onclick="window.ExamSyllabusModule.cancelEditTopic()" class="px-2.5 py-1 rounded-lg st-glass text-[10px] font-bold">Cancel</button>
+                          <button type="button" onclick="window.ExamSyllabusModule.saveEditedTopic('${escapeHtml(sub.id)}', '${escapeHtml(top.id)}')" class="px-3 py-1 rounded-lg bg-sky-500 text-white text-[10px] font-black">Save</button>
+                        </div>
+                      </div>
+                    `;
+                  }
+
+                  const isDone = top.status === 'done' || top.done;
+                  const isRevise = top.status === 'revise';
+                  const cardBorder = isDone
+                    ? 'border-emerald-500/35 bg-emerald-500/5'
+                    : (isRevise ? 'border-rose-500/40 bg-rose-500/5' : 'border-[var(--st-border)]');
+
+                  return `
+                    <div class="p-3 rounded-2xl st-subtle border ${cardBorder} space-y-2 transition-all">
+                      <div class="flex items-start justify-between gap-2.5">
+                        <button type="button" onclick="window.ExamSyllabusModule.toggleTopicTick('${escapeHtml(sub.id)}', '${escapeHtml(top.id)}')" class="w-9 h-9 rounded-xl flex items-center justify-center font-black text-base flex-shrink-0 transition-all active:scale-90 ${isDone ? 'bg-gradient-to-tr from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-500/25' : 'st-glass border-2 border-slate-300 dark:border-slate-700 text-transparent hover:border-sky-500'}" title="${isDone ? 'Read Done (Tap to mark Pending)' : 'Tap to mark Read Done (✓)'}">
+                          ✓
+                        </button>
+
+                        <div class="min-w-0 flex-1">
+                          <span class="text-xs font-bold block break-words ${isDone ? 'line-through text-[var(--st-text-muted)]' : 'text-[var(--st-text-head)]'}">
+                            ${escapeHtml(top.title)}
+                          </span>
+                          ${top.notes ? `<p class="text-[10px] text-[var(--st-text-muted)] italic mt-0.5 break-words">📝 ${escapeHtml(top.notes)}</p>` : ''}
+                          <div class="flex items-center gap-1.5 flex-wrap mt-1 text-[9.5px] font-mono">
+                            <span class="px-1.5 py-0.2 rounded font-bold ${isDone ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : (isRevise ? 'bg-rose-500/15 text-rose-500' : 'bg-amber-500/15 text-amber-600 dark:text-amber-400')}">
+                              ${isDone ? '✓ Read Done' : (isRevise ? '🔁 Revise / Backlog' : '⏳ Pending')}
+                            </span>
+                            <span class="text-[var(--st-text-muted)]">⏱️ ${Number(top.estMinutes) || 45}m</span>
+                            <span class="text-sky-500 font-bold">${escapeHtml(top.priority || 'High')}</span>
+                            ${top.targetDate ? `<span class="text-[var(--st-text-muted)]">📅 ${escapeHtml(top.targetDate)}</span>` : ''}
+                          </div>
+                        </div>
+
+                        <div class="flex items-center gap-1 flex-shrink-0">
+                          <button type="button" onclick="window.ExamSyllabusModule.startEditTopic('${escapeHtml(sub.id)}', '${escapeHtml(top.id)}')" class="w-7 h-7 rounded-lg st-glass text-[11px] flex items-center justify-center text-sky-500" title="Edit Topic">✏️</button>
+                          <button type="button" onclick="window.ExamSyllabusModule.deleteTopic('${escapeHtml(sub.id)}', '${escapeHtml(top.id)}')" class="w-7 h-7 rounded-lg st-glass text-[11px] flex items-center justify-center text-rose-500" title="Delete Topic">✕</button>
+                        </div>
+                      </div>
+
+                      <!-- Quick Status & PYQ Action Strip -->
+                      <div class="flex items-center justify-between gap-1.5 pt-1.5 border-t border-[var(--st-border)] text-[9.5px] font-mono font-bold">
+                        <div class="flex items-center gap-1">
+                          <button type="button" onclick="window.ExamSyllabusModule.setTopicStatus('${escapeHtml(sub.id)}', '${escapeHtml(top.id)}', 'done')" class="px-2 py-0.5 rounded-lg transition-all ${isDone ? 'bg-emerald-500 text-white' : 'st-glass text-[var(--st-text-muted)] hover:text-emerald-500'}">
+                            ✓ Read
+                          </button>
+                          <button type="button" onclick="window.ExamSyllabusModule.setTopicStatus('${escapeHtml(sub.id)}', '${escapeHtml(top.id)}', 'revise')" class="px-2 py-0.5 rounded-lg transition-all ${isRevise ? 'bg-rose-500 text-white' : 'st-glass text-[var(--st-text-muted)] hover:text-rose-500'}">
+                            🔁 Revise
+                          </button>
+                          <button type="button" onclick="window.ExamSyllabusModule.setTopicStatus('${escapeHtml(sub.id)}', '${escapeHtml(top.id)}', 'pending')" class="px-2 py-0.5 rounded-lg transition-all ${!isDone && !isRevise ? 'bg-amber-500 text-white' : 'st-glass text-[var(--st-text-muted)] hover:text-amber-500'}">
+                            ⏳ Pending
+                          </button>
+                        </div>
+
+                        <button type="button" onclick="window.ExamSyllabusModule.toggleTopicPyq('${escapeHtml(sub.id)}', '${escapeHtml(top.id)}')" class="px-2 py-0.5 rounded-lg transition-all ${top.pyqDone ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30' : 'st-glass text-[var(--st-text-muted)]'}">
+                          ${top.pyqDone ? '📝 PYQ ✓' : '📝 PYQ'}
+                        </button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        });
+
+        return html;
+      }
+
+      function renderTimetableView(todayDayName) {
+        const firstSub = state.subjects[0];
+        const subOptions = state.subjects.length > 0
+          ? state.subjects.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join('')
+          : '<option value="">-- Add a subject first --</option>';
+
+        let topicOptions = '<option value="">-- General Subject Study --</option>';
+        if (firstSub && Array.isArray(firstSub.topics)) {
+          firstSub.topics.forEach(t => {
+            const prefix = t.status === 'done' ? '✓ ' : (t.status === 'revise' ? '🔁 ' : '⏳ ');
+            topicOptions += `<option value="${escapeHtml(t.id)}">${prefix}${escapeHtml(t.title)}</option>`;
+          });
+        }
+
+        const todayMissedCount = state.timetable.filter(t => t.day === todayDayName && !t.done).length;
+
+        const filteredSlots = state.timetable.filter(slot => {
+          if (uiState.timetableDayFilter === 'All') return true;
+          if (uiState.timetableDayFilter === 'Today') return slot.day === todayDayName;
+          return slot.day === uiState.timetableDayFilter;
+        });
+
+        return `
+          <!-- ADD STUDY TIMETABLE BLOCK -->
+          <div class="st-glass p-4 rounded-3xl border border-[var(--st-border)] space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs font-black uppercase tracking-wider text-[var(--st-text-head)] flex items-center gap-1.5">
+                <span>🗓️</span> <span>Schedule Study Timetable</span>
+              </h3>
+              ${todayMissedCount > 0 ? `
+                <button type="button" onclick="window.ExamSyllabusModule.bulkRescheduleTodayMissed()" class="px-2.5 py-1 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-[10px] font-mono font-black active:scale-95">
+                  🔄 Shift Today's ${todayMissedCount} Missed
+                </button>
+              ` : `<span class="text-[9.5px] font-mono font-bold text-emerald-500">Today: ${todayDayName} Clear</span>`}
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <select id="esm_ttDay" class="px-3 py-2 rounded-xl st-subtle font-bold text-[var(--st-text-head)] outline-none border border-[var(--st-border)]">
+                ${DAYS_ORDER.map(d => `<option value="${d}" ${d === todayDayName ? 'selected' : ''}>${d === todayDayName ? `${d} (Today)` : d}</option>`).join('')}
+              </select>
+              <input type="text" id="esm_ttSlot" value="07:00 AM - 08:30 AM" placeholder="e.g., 07:00 AM - 08:30 AM" class="px-3 py-2 rounded-xl st-subtle font-mono font-bold text-[var(--st-text-head)] outline-none border border-[var(--st-border)]">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <select id="esm_ttSubject" onchange="window.ExamSyllabusModule.onTimetableSubjectChange(this.value)" class="px-3 py-2 rounded-xl st-subtle font-bold text-[var(--st-text-head)] outline-none border border-[var(--st-border)]">
+                ${subOptions}
+              </select>
+              <select id="esm_ttTopic" class="px-3 py-2 rounded-xl st-subtle font-bold text-[var(--st-text-head)] outline-none border border-[var(--st-border)]">
+                ${topicOptions}
+              </select>
+            </div>
+
+            <div class="flex items-center gap-2 text-xs">
+              <input type="text" id="esm_ttNote" placeholder="Session goal / note (optional)..." class="flex-1 px-3 py-2 rounded-xl st-subtle font-medium text-[var(--st-text-head)] outline-none border border-[var(--st-border)]">
+              <button type="button" onclick="window.ExamSyllabusModule.addTimetableSlot()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-black text-xs shadow-md active:scale-95 flex-shrink-0">
+                Schedule +
+              </button>
+            </div>
+          </div>
+
+          <!-- DAY FILTER PILLS -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 text-[11px] font-bold">
+            ${['Today', 'All'].concat(DAYS_ORDER).map(d => `
+              <button type="button" onclick="window.ExamSyllabusModule.setTimetableDayFilter('${d}')" class="px-3 py-1.5 rounded-xl flex-shrink-0 transition-all ${uiState.timetableDayFilter === d ? 'bg-sky-500 text-white font-black shadow-sm' : 'st-glass text-[var(--st-text-muted)]'}">
+                ${d}
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- SCHEDULED STUDY BLOCKS LIST WITH AUTO-RESCHEDULE -->
+          <div class="space-y-2.5">
+            ${filteredSlots.length === 0 ? `
+              <div class="st-glass p-6 rounded-3xl text-center border border-dashed border-[var(--st-border)] space-y-1">
+                <span class="text-2xl block">📅</span>
+                <p class="text-xs font-bold text-[var(--st-text-head)]">No study blocks scheduled for ${escapeHtml(uiState.timetableDayFilter)}</p>
+                <p class="text-[10px] text-[var(--st-text-muted)]">Use the planner above to assign subjects and topics to daily time slots.</p>
+              </div>
+            ` : filteredSlots.map(slot => {
+              const sub = state.subjects.find(s => s.id === slot.subjectId);
+              const top = sub && slot.topicId ? (sub.topics || []).find(t => t.id === slot.topicId) : null;
+              return `
+                <div class="st-glass p-3.5 rounded-2xl border ${slot.done ? 'border-emerald-500/30 bg-emerald-500/5' : 'border-[var(--st-border)]'} space-y-2">
+                  <div class="flex items-center justify-between gap-2.5">
+                    <button type="button" onclick="window.ExamSyllabusModule.toggleTimetableSlotDone('${escapeHtml(slot.id)}')" class="w-9 h-9 rounded-xl flex items-center justify-center font-black text-base flex-shrink-0 transition-all active:scale-90 ${slot.done ? 'bg-emerald-500 text-white shadow-md' : 'st-subtle border-2 border-slate-300 dark:border-slate-700 text-transparent hover:border-sky-500'}">
+                      ✓
+                    </button>
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-center gap-1.5 flex-wrap font-mono text-[9.5px]">
+                        <span class="px-2 py-0.5 rounded-md bg-sky-500/10 text-sky-600 dark:text-sky-400 font-black">${escapeHtml(slot.day)}</span>
+                        <span class="font-bold text-[var(--st-text-head)]">⏰ ${escapeHtml(slot.timeSlot)}</span>
+                        <span class="px-1.5 py-0.2 rounded font-bold ${slot.done ? 'bg-emerald-500/15 text-emerald-500' : 'bg-amber-500/15 text-amber-500'}">
+                          ${slot.done ? 'Done' : 'Pending'}
+                        </span>
+                        ${slot.rescheduledCount > 0 ? `<span class="px-1.5 py-0.2 rounded bg-indigo-500/10 text-indigo-500 font-bold">↪ Shifted ${slot.rescheduledCount}x</span>` : ''}
+                      </div>
+                      <h4 class="text-xs font-extrabold text-[var(--st-text-head)] mt-1 break-words">
+                        ${sub ? escapeHtml(sub.name) : 'Subject'} ${top ? `• ${escapeHtml(top.title)}` : ''}
+                      </h4>
+                      ${slot.note ? `<p class="text-[10px] text-[var(--st-text-muted)] italic mt-0.5 break-words">${escapeHtml(slot.note)}</p>` : ''}
+                    </div>
+                    <button type="button" onclick="window.ExamSyllabusModule.deleteTimetableSlot('${escapeHtml(slot.id)}')" class="w-7 h-7 rounded-lg st-subtle text-xs text-rose-500 flex items-center justify-center flex-shrink-0" title="Remove Slot">✕</button>
+                  </div>
+
+                  ${!slot.done ? `
+                    <div class="flex items-center justify-end pt-1.5 border-t border-[var(--st-border)]">
+                      <button type="button" onclick="window.ExamSyllabusModule.rescheduleMissedSlot('${escapeHtml(slot.id)}')" class="px-2.5 py-1 rounded-xl st-subtle hover:border-amber-500/40 text-amber-600 dark:text-amber-400 font-mono font-bold text-[10px] flex items-center gap-1 active:scale-95 transition-all">
+                        <span>🔄</span> <span>Missed? Auto-Reschedule to Next Day</span>
+                      </button>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function renderHistoryLogsView() {
+        const sortedLogs = [...(state.sessionLogs || [])].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+        return `
+          <div class="st-glass p-4 rounded-3xl border border-[var(--st-border)] space-y-3">
+            <div class="flex items-center justify-between pb-2 border-b border-[var(--st-border)]">
+              <h3 class="text-xs font-black uppercase tracking-wider text-[var(--st-text-head)] flex items-center gap-1.5">
+                <span>📜</span> <span>Completed Study & Revision History</span>
+              </h3>
+              <span class="text-[9.5px] font-mono text-sky-500 font-bold">Latest First</span>
+            </div>
+
+            ${sortedLogs.length === 0 ? `
+              <div class="p-6 text-center text-xs text-[var(--st-text-muted)]">
+                Tick any topic as <b>Read Done (✓)</b>, mark for <b>Revision (🔁)</b>, or complete a timetable block to record dated study history here.
+              </div>
+            ` : `
+              <div class="space-y-2 max-h-96 overflow-y-auto no-scrollbar">
+                ${sortedLogs.map(log => {
+                  const dStr = log.date ? new Date(log.date).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : '';
+                  const isRevLog = String(log.status || '').toLowerCase().includes('revise');
+                  const badgeStyle = isRevLog
+                    ? 'bg-rose-500/15 text-rose-500'
+                    : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400';
+
+                  return `
+                    <div class="p-3 rounded-2xl st-subtle border border-[var(--st-border)] flex items-center justify-between gap-2 text-xs">
+                      <div class="min-w-0 flex-1">
+                        <span class="text-[9.5px] font-mono font-bold text-sky-500 block">${escapeHtml(log.subjectName)} • ${escapeHtml(log.examTag)}</span>
+                        <span class="font-extrabold text-[var(--st-text-head)] block break-words mt-0.5">${escapeHtml(log.topicTitle)}</span>
+                        <span class="text-[9.5px] font-mono text-[var(--st-text-muted)] block mt-0.5">📅 ${escapeHtml(dStr)} • ⏱️ ${Number(log.minutes) || 30}m</span>
+                      </div>
+                      <span class="px-2 py-1 rounded-lg ${badgeStyle} font-mono font-black text-[9.5px] flex-shrink-0">
+                        ${escapeHtml(log.status || 'Read Done')}
+                      </span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      window.ExamSyllabusModule = {
+        __v2Enhanced: true,
+        activateTab,
+        setSubView,
+        setTopicFilter,
+        setSubjectFilter,
+        setTimetableDayFilter,
+        saveSubjectForm,
+        startEditSubject,
+        cancelEditSubject,
+        deleteSubject,
+        addTopicToSubject,
+        startEditTopic,
+        cancelEditTopic,
+        saveEditedTopic,
+        deleteTopic,
+        toggleTopicTick,
+        setTopicStatus,
+        toggleTopicPyq,
+        addTimetableSlot,
+        onTimetableSubjectChange,
+        toggleTimetableSlotDone,
+        rescheduleMissedSlot,
+        bulkRescheduleTodayMissed,
+        deleteTimetableSlot,
+        render
+      };
+
+      if (document.readyState === 'loading') {
+        window.addEventListener('DOMContentLoaded', () => {
+          try {
+            wrapGlobalSwitchTab();
+            render();
+          } catch (e) {}
+        });
+      } else {
+        try {
+          wrapGlobalSwitchTab();
+          render();
+        } catch (e) {}
+      }
+    })();
+
+    // ISOLATED FOOTER BACKUP & RESTORE CONTROLLER (NON-DESTRUCTIVE)
+    (function () {
+      'use strict';
+
+      function notifyUser(msg, icon) {
+        try {
+          if (typeof showInAppToast === 'function') {
+            showInAppToast(msg, icon || '💾');
+          }
+        } catch (e) {}
+      }
+
+      function playFeedback(freq) {
+        try {
+          if (typeof playHapticPop === 'function') {
+            playHapticPop(freq || 600, 'sine', 0.08);
+          }
+        } catch (e) {}
+      }
+
+      function collectAllStorageData() {
+        const storageSnapshot = {};
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && (k.startsWith('super_trackkar_') || k.startsWith('st_') || k.startsWith('neokhata_exam_'))) {
+              storageSnapshot[k] = localStorage.getItem(k);
+            }
+          }
+        } catch (e) {}
+        return storageSnapshot;
+      }
+
+      function backupData() {
+        try {
+          const activeKey = (typeof getStorageKey === 'function') ? getStorageKey() : null;
+          const payload = {
+            app: 'Smart Study Pro',
+            version: '2.0',
+            exportedAt: new Date().toISOString(),
+            activeStorageKey: activeKey,
+            appState: (typeof appState !== 'undefined' && appState) ? appState : null,
+            storage: collectAllStorageData()
+          };
+
+          const jsonStr = JSON.stringify(payload, null, 2);
+          const blob = new Blob([jsonStr], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const dateStamp = new Date().toISOString().split('T')[0];
+
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = `SmartStudyPro_Backup_${dateStamp}.json`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+          playFeedback(660);
+          notifyUser('Backup downloaded safely! Keep your JSON file secure.', '📥');
+        } catch (err) {
+          notifyUser('Unable to generate backup file. Please try again.', '⚠️');
+        }
+      }
+
+      function triggerRestore() {
+        try {
+          const input = document.getElementById('footerRestoreJsonInput');
+          if (input) {
+            input.value = '';
+            input.click();
+          }
+        } catch (e) {}
+      }
+
+      function handleRestoreFile(event) {
+        try {
+          const file = event && event.target && event.target.files ? event.target.files[0] : null;
+          if (!file) return;
+
+          if (file.size > 10 * 1024 * 1024) {
+            notifyUser('Backup file is too large (max 10 MB).', '⚠️');
+            event.target.value = '';
+            return;
+          }
+
+          const reader = new FileReader();
+          reader.onload = function (evt) {
+            try {
+              const rawText = evt && evt.target ? evt.target.result : '';
+              const parsed = JSON.parse(rawText);
+
+              const hasStructuredStorage = parsed && typeof parsed === 'object' && parsed.storage && typeof parsed.storage === 'object';
+              const hasDirectAppState = parsed && typeof parsed === 'object' && parsed.appState && Array.isArray(parsed.appState.items);
+              const isLegacyRawState = parsed && typeof parsed === 'object' && Array.isArray(parsed.items);
+
+              if (!hasStructuredStorage && !hasDirectAppState && !isLegacyRawState) {
+                notifyUser('Invalid Smart Study Pro backup JSON format.', '⚠️');
+                return;
+              }
+
+              const ok = window.confirm('Restore data from this backup? This will replace your current local study records.');
+              if (!ok) return;
+
+              if (hasStructuredStorage) {
+                Object.keys(parsed.storage).forEach((k) => {
+                  if (k && (k.startsWith('super_trackkar_') || k.startsWith('st_') || k.startsWith('neokhata_exam_'))) {
+                    const val = parsed.storage[k];
+                    if (typeof val === 'string') {
+                      localStorage.setItem(k, val);
+                    }
+                  }
+                });
+              }
+
+              const targetStateObj = hasDirectAppState ? parsed.appState : (isLegacyRawState ? parsed : null);
+              if (targetStateObj && Array.isArray(targetStateObj.items)) {
+                const activeKey = (typeof getStorageKey === 'function') ? getStorageKey() : parsed.activeStorageKey;
+                if (activeKey) {
+                  localStorage.setItem(activeKey, JSON.stringify(targetStateObj));
+                }
+              }
+
+              playFeedback(720);
+              notifyUser('Backup restored! Reloading dashboard...', '✅');
+              setTimeout(() => {
+                window.location.reload();
+              }, 700);
+            } catch (parseErr) {
+              notifyUser('Corrupted or unreadable JSON backup file.', '⚠️');
+            }
+          };
+
+          reader.onerror = function () {
+            notifyUser('Failed to read selected file.', '⚠️');
+          };
+
+          reader.readAsText(file);
+        } catch (err) {
+          notifyUser('Restore failed safely. Existing data unchanged.', '⚠️');
+        } finally {
+          if (event && event.target) event.target.value = '';
+        }
+      }
+
+      window.SmartStudyBackupRestore = {
+        backupData,
+        triggerRestore,
+        handleRestoreFile
+      };
+    })();
   </script>
 </body>
 </html>
